@@ -245,6 +245,54 @@
       gap: 14px;
     }
 
+    .sales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .sales-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sales-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sales-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sales-phone {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .sales-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sales-actions a {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
     @media (max-width: 680px) {
       .grid-2, .grid-3 {
         grid-template-columns: 1fr;
@@ -543,6 +591,22 @@
       margin-bottom: 6px;
     }
 
+    .sales-select-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sales-select-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #166534;
+      margin-bottom: 6px;
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -760,6 +824,60 @@
       </div>
     </section>
 
+    <!-- Sales Team Contact Section -->
+    <section class="card">
+      <div class="section-header">
+        <h3>📞 تواصل مع إدارة المبيعات والطلبات</h3>
+        <span style="font-size:12px; color:var(--text-muted);">متاحون للرد على استفساراتكم وطلبات التوريد</span>
+      </div>
+
+      <div class="sales-grid">
+        <div class="sales-card">
+          <div class="sales-card-top">
+            <span class="sales-name">مصطفى محمد</span>
+            <span class="sales-phone">01026657897</span>
+          </div>
+          <div class="sales-actions">
+            <a href="tel:01026657897" class="btn btn-primary">📞 اتصال</a>
+            <a href="https://wa.me/201026657897" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>
+          </div>
+        </div>
+
+        <div class="sales-card">
+          <div class="sales-card-top">
+            <span class="sales-name">أحمد سكر</span>
+            <span class="sales-phone">01000045776</span>
+          </div>
+          <div class="sales-actions">
+            <a href="tel:01000045776" class="btn btn-primary">📞 اتصال</a>
+            <a href="https://wa.me/201000045776" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>
+          </div>
+        </div>
+
+        <div class="sales-card">
+          <div class="sales-card-top">
+            <span class="sales-name">طارق عوض</span>
+            <span class="sales-phone">01020508446</span>
+          </div>
+          <div class="sales-actions">
+            <a href="tel:01020508446" class="btn btn-primary">📞 اتصال</a>
+            <a href="https://wa.me/201020508446" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>
+          </div>
+        </div>
+
+        <div class="sales-card">
+          <div class="sales-card-top">
+            <span class="sales-name">محمود سكر</span>
+            <span class="sales-phone">01050095209</span>
+          </div>
+          <div class="sales-actions">
+            <a href="tel:01050095209" class="btn btn-primary">📞 اتصال</a>
+            <a href="https://wa.me/201050095209" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Quote / Cart Modal -->
@@ -781,9 +899,21 @@
         </div>
       </div>
 
-      <div style="display:flex; gap:10px; flex-wrap:wrap;" id="cart-actions">
-        <button class="btn btn-whatsapp" style="flex:2;" onclick="sendWhatsAppQuote()">📲 إرسال المقايسة عبر واتساب</button>
-        <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">إفراغ</button>
+      <div id="cart-actions" style="display:none;">
+        <div class="sales-select-box">
+          <label for="sales-rep-select">اختر مسؤول المبيعات لإرسال المقايسة عبر واتساب:</label>
+          <select id="sales-rep-select">
+            <option value="201026657897">مصطفى محمد — 01026657897</option>
+            <option value="201000045776">أحمد سكر — 01000045776</option>
+            <option value="201020508446">طارق عوض — 01020508446</option>
+            <option value="201050095209">محمود سكر — 01050095209</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-whatsapp" style="flex:2;" onclick="sendWhatsAppQuote()">📲 إرسال المقايسة عبر واتساب</button>
+          <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">إفراغ</button>
+        </div>
       </div>
     </div>
   </div>
@@ -793,6 +923,9 @@
 
   <footer>
     <div class="container">
+      <p style="margin-bottom:6px; font-weight:700; color:var(--primary);">
+        للمبيعات والطلبات: مصطفى محمد (01026657897) • أحمد سكر (01000045776) • طارق عوض (01020508446) • محمود سكر (01050095209)
+      </p>
       <p>© 2026 شركة القاهرة لتصنيع المواسير البلاستيك uPVC - جميع الحقوق محفوظة</p>
     </div>
   </footer>
@@ -802,7 +935,6 @@
     const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v2";   // 4 bar & 6 bar
     const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v2"; // 10 bar & 16 bar
     const ADMIN_PIN = "1234";
-    const WHATSAPP_NUMBER = "201026657897";
 
     // الأسعار الافتراضية للكيلو حسب الضغط
     const defaultPriceLowBar = 54;  // 4 bar & 6 bar
@@ -1119,7 +1251,7 @@
       document.getElementById("sum-total-price").textContent = `${totalPrice.toLocaleString("ar-EG")} ج.م`;
 
       summary.style.display = "block";
-      actions.style.display = "flex";
+      actions.style.display = "block";
     }
 
     function removeCartItem(idx) {
@@ -1136,6 +1268,8 @@
 
     function sendWhatsAppQuote() {
       if (cart.length === 0) return;
+
+      const selectedNumber = document.getElementById("sales-rep-select").value;
 
       let lines = [
         "*طلب عرض سعر - شركة القاهرة لتصنيع المواسير البلاستيك uPVC*",
@@ -1165,7 +1299,7 @@
       lines.push(`*إجمالي الوزن:* ${totalWeight.toFixed(2)} كجم (${(totalWeight / 1000).toFixed(3)} طن)`);
       lines.push(`*الإجمالي النهائي:* ${totalPrice.toLocaleString("ar-EG")} ج.م`);
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = `https://wa.me/${selectedNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
     }
 
