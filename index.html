@@ -1,1 +1,1234 @@
-rrr
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1a3f63;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --whatsapp: #25d366;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .brand-title span {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(0.95);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a5f 100%);
+      color: #fff;
+      padding: 28px 0 42px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(234, 88, 12, 0.2);
+      border: 1px solid rgba(234, 88, 12, 0.5);
+      color: #fdba74;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 650px;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .calculator-card {
+      margin-top: -24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .section-header h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .step-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Result Box */
+    .result-panel {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .specs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .specs-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-item {
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .spec-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .spec-item strong {
+      font-size: 16px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .spec-item.highlight {
+      border-color: var(--accent);
+      background: #fff7ed;
+    }
+
+    .spec-item.highlight strong {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .qty-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 40px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    /* Table */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar input {
+      flex: 2;
+      min-width: 180px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .filter-bar select {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      display: none;
+      border: 2px solid var(--accent);
+      background: #fffaf5;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-price-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #fed7aa;
+      margin-bottom: 16px;
+    }
+
+    .admin-price-box div {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .admin-price-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+
+    .cart-summary {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .cart-summary div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">uPVC</div>
+        <div class="brand-title">
+          <h1>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</h1>
+          <span>مواسير مياه شرب وصرف صحي • تسعير فوري مباشر من المصنع</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
+        <button class="btn btn-primary" onclick="openCart()">
+          🛒 المقايسة <span class="badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-tag">مواسير مياه شرب وصرف صحي uPVC</span>
+      <h2>احسب سعر ووزن طلبيتك فوراً بدون أي كتابة</h2>
+      <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) ليظهر لك الوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Admin Panel (Hidden by default, PIN: 1234) -->
+    <section class="card admin-panel" id="admin-section">
+      <div class="section-header">
+        <h3>⚙️ لوحة إدارة تسعير المصنع (شركة القاهرة)</h3>
+        <button class="btn btn-outline" onclick="closeAdmin()">إغلاق الإدارة</button>
+      </div>
+
+      <div class="admin-price-box">
+        <div>
+          <label for="kg-price-input">سعر الكيلو الخام الحالي (جنيه مصري):</label>
+          <input type="number" id="kg-price-input" step="0.5" min="1" />
+        </div>
+        <button class="btn btn-accent" onclick="updateKgPrice()">تحديث السعر لجميع المواسير</button>
+        <button class="btn btn-outline" onclick="resetDefaultData()">استعادة أوزان الجدول الافتراضية</button>
+      </div>
+
+      <details>
+        <summary style="cursor:pointer; font-weight:800; color:var(--primary); margin-bottom:10px;">
+          + إضافة مقاس جديد أو تعديل وزن مقاس موجود
+        </summary>
+        <div class="grid-3" style="margin-top:10px;">
+          <div>
+            <label style="font-size:12px; font-weight:700;">القطر (مثل: 110 مم أو 1 بوصة قلاوظ)</label>
+            <input type="text" id="new-diameter" placeholder="مثال: 110 مم" />
+          </div>
+          <div>
+            <label style="font-size:12px; font-weight:700;">الضغط (بار)</label>
+            <select id="new-pressure">
+              <option value="4 bar">4 bar</option>
+              <option value="6 bar">6 bar</option>
+              <option value="10 bar">10 bar</option>
+              <option value="16 bar">16 bar</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px; font-weight:700;">السُمك (مم)</label>
+            <input type="text" id="new-thickness" placeholder="مثال: 3.2" />
+          </div>
+          <div>
+            <label style="font-size:12px; font-weight:700;">وزن الماسورة (كجم)</label>
+            <input type="number" id="new-weight" step="0.001" placeholder="مثال: 9.840" />
+          </div>
+          <div>
+            <label style="font-size:12px; font-weight:700;">المقاس بالبوصة (اختياري)</label>
+            <input type="text" id="new-inch" placeholder="مثال: 4 بوصة" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" onclick="addOrUpdatePipe()">حفظ المقاس</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Smart Customer Calculator (Zero Typing) -->
+    <section class="card calculator-card">
+      <div class="section-header">
+        <h3>🧮 حاسبة الاختيار الذكي للعميل</h3>
+        <span class="pill">مواسير مياه شرب وصرف صحي uPVC</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="step-box">
+          <label class="step-label" for="select-diameter">
+            <span class="step-num">1</span> اختر القطر الخارجي
+          </label>
+          <select id="select-diameter" onchange="onDiameterChange()"></select>
+        </div>
+
+        <div class="step-box">
+          <label class="step-label" for="select-pressure">
+            <span class="step-num">2</span> اختر الضغط / السُمك
+          </label>
+          <select id="select-pressure" onchange="updateCalculatorDisplay()"></select>
+        </div>
+      </div>
+
+      <div class="result-panel" id="calc-result">
+        <div class="specs-row">
+          <div class="spec-item">
+            <small>المقاس بالبوصة</small>
+            <strong id="res-inch">-</strong>
+          </div>
+          <div class="spec-item">
+            <small>السُمك القياسي</small>
+            <strong id="res-thickness">-</strong>
+          </div>
+          <div class="spec-item">
+            <small>وزن الماسورة (6م)</small>
+            <strong id="res-weight">0 كجم</strong>
+          </div>
+          <div class="spec-item highlight">
+            <small>سعر الماسورة</small>
+            <strong id="res-price">0 ج.م</strong>
+          </div>
+        </div>
+
+        <div class="qty-action-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:800; font-size:14px;">العدد المطلوب:</span>
+            <div class="qty-control">
+              <button class="qty-btn" type="button" onclick="changeQty(-1)">-</button>
+              <span class="qty-val" id="calc-qty">1</span>
+              <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="font-size:14px; font-weight:800; color:var(--primary);">
+              الإجمالي: <span id="res-subtotal" style="color:var(--accent); font-size:17px;">0 ج.م</span>
+            </div>
+            <button class="btn btn-accent" onclick="addSelectedToCart()">+ أضف للمقايسة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Price List Table -->
+    <section class="card">
+      <div class="section-header">
+        <h3>📋 قائمة أسعار وأوزان المواسير</h3>
+        <span style="font-size:12px; color:var(--text-muted);">جميع الأطوال 6 متر • الأسعار شاملة الضريبة</span>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="ابحث بالقطر (مثل: 110 أو 160 أو قلاوظ)..." oninput="renderTable()" />
+        <select id="filter-pressure" onchange="renderTable()">
+          <option value="all">كل الضغوط (4 - 16 bar)</option>
+          <option value="4 bar">ضغط 4 bar</option>
+          <option value="6 bar">ضغط 6 bar</option>
+          <option value="10 bar">ضغط 10 bar</option>
+          <option value="16 bar">ضغط 16 bar</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>القطر الخارجي</th>
+              <th>بوصة</th>
+              <th>الضغط</th>
+              <th>السُمك (مم)</th>
+              <th>وزن الماسورة (كجم)</th>
+              <th>سعر الماسورة</th>
+              <th>إضافة</th>
+            </tr>
+          </thead>
+          <tbody id="pipes-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quote / Cart Modal -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3>🧾 مقايسة الطلبية وعرض السعر</h3>
+        <button class="btn btn-outline" onclick="closeCart()">إغلاق</button>
+      </div>
+
+      <div id="cart-items-container"></div>
+
+      <div class="cart-summary" id="cart-summary" style="display:none;">
+        <div><span>إجمالي عدد المواسير:</span> <strong id="sum-count">0</strong></div>
+        <div><span>إجمالي الوزن بالكيلو:</span> <strong id="sum-weight-kg">0 كجم</strong></div>
+        <div><span>إجمالي الوزن بالطن:</span> <strong id="sum-weight-ton">0 طن</strong></div>
+        <div style="border-top:1px solid #cbd5e1; padding-top:8px; margin-top:6px; font-size:16px; color:var(--accent);">
+          <span>التكلفة الإجمالية:</span> <strong id="sum-total-price">0 ج.م</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" id="cart-actions">
+        <button class="btn btn-whatsapp" style="flex:2;" onclick="sendWhatsAppQuote()">📲 إرسال المقايسة عبر واتساب</button>
+        <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">إفراغ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 شركة القاهرة لتصنيع المواسير البلاستيك uPVC - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v1";
+    const STORAGE_KEY_PRICE = "cairoPlast_kgPrice_v1";
+    const ADMIN_PIN = "1234";
+    const WHATSAPP_NUMBER = "201026657897";
+
+    const defaultPricePerKg = 58;
+
+    // البيانات والأوزان المطابقة تماماً لجدول أسعار شركة القاهرة
+    const defaultPipesData = [
+      // 50 مم
+      { id: "50-6", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "6 bar", thickness: "1.8", weight: 2.532 },
+      { id: "50-10", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "10 bar", thickness: "2.4", weight: 3.312 },
+      { id: "50-16", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "16 bar", thickness: "3.7", weight: 4.854 },
+
+      // 63 مم
+      { id: "63-6", diameter: "63 مم", sortOrder: 63, inch: "2 بوصة", pressure: "6 bar", thickness: "1.9", weight: 3.372 },
+      { id: "63-10", diameter: "63 مم", sortOrder: 63, inch: "2 بوصة", pressure: "10 bar", thickness: "3.0", weight: 5.124 },
+      { id: "63-16", diameter: "63 مم", sortOrder: 63, inch: "2 بوصة", pressure: "16 bar", thickness: "4.7", weight: 7.740 },
+
+      // 75 مم
+      { id: "75-4", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "4 bar", thickness: "قياسي", weight: 3.852 },
+      { id: "75-6", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "6 bar", thickness: "2.2", weight: 4.692 },
+      { id: "75-10", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "10 bar", thickness: "3.6", weight: 7.320 },
+      { id: "75-16", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "16 bar", thickness: "5.6", weight: 10.920 },
+
+      // 90 مم
+      { id: "90-4", diameter: "90 مم", sortOrder: 90, inch: "3 بوصة", pressure: "4 bar", thickness: "1.8", weight: 4.644 },
+      { id: "90-6", diameter: "90 مم", sortOrder: 90, inch: "3 بوصة", pressure: "6 bar", thickness: "2.7", weight: 6.780 },
+      { id: "90-10", diameter: "90 مم", sortOrder: 90, inch: "3 بوصة", pressure: "10 bar", thickness: "4.3", weight: 10.500 },
+      { id: "90-16", diameter: "90 مم", sortOrder: 90, inch: "3 بوصة", pressure: "16 bar", thickness: "6.7", weight: 15.660 },
+
+      // 110 مم
+      { id: "110-4", diameter: "110 مم", sortOrder: 110, inch: "4 بوصة", pressure: "4 bar", thickness: "2.2", weight: 6.960 },
+      { id: "110-6", diameter: "110 مم", sortOrder: 110, inch: "4 بوصة", pressure: "6 bar", thickness: "3.2", weight: 9.840 },
+      { id: "110-10", diameter: "110 مم", sortOrder: 110, inch: "4 بوصة", pressure: "10 bar", thickness: "5.3", weight: 15.660 },
+      { id: "110-16", diameter: "110 مم", sortOrder: 110, inch: "4 بوصة", pressure: "16 bar", thickness: "8.2", weight: 23.400 },
+
+      // 125 مم
+      { id: "125-4", diameter: "125 مم", sortOrder: 125, inch: "5 بوصة", pressure: "4 bar", thickness: "2.5", weight: 8.880 },
+      { id: "125-6", diameter: "125 مم", sortOrder: 125, inch: "5 بوصة", pressure: "6 bar", thickness: "3.7", weight: 12.780 },
+      { id: "125-10", diameter: "125 مم", sortOrder: 125, inch: "5 بوصة", pressure: "10 bar", thickness: "6.0", weight: 20.040 },
+      { id: "125-16", diameter: "125 مم", sortOrder: 125, inch: "5 بوصة", pressure: "16 bar", thickness: "9.3", weight: 30.060 },
+
+      // 160 مم
+      { id: "160-4", diameter: "160 مم", sortOrder: 160, inch: "6 بوصة", pressure: "4 bar", thickness: "3.2", weight: 14.460 },
+      { id: "160-6", diameter: "160 مم", sortOrder: 160, inch: "6 بوصة", pressure: "6 bar", thickness: "4.7", weight: 20.640 },
+      { id: "160-10", diameter: "160 مم", sortOrder: 160, inch: "6 بوصة", pressure: "10 bar", thickness: "7.7", weight: 32.820 },
+      { id: "160-16", diameter: "160 مم", sortOrder: 160, inch: "6 بوصة", pressure: "16 bar", thickness: "11.9", weight: 49.020 },
+
+      // 200 مم
+      { id: "200-4", diameter: "200 مم", sortOrder: 200, inch: "8 بوصة", pressure: "4 bar", thickness: "4.0", weight: 22.200 },
+      { id: "200-6", diameter: "200 مم", sortOrder: 200, inch: "8 بوصة", pressure: "6 bar", thickness: "5.9", weight: 32.220 },
+      { id: "200-10", diameter: "200 مم", sortOrder: 200, inch: "8 بوصة", pressure: "10 bar", thickness: "9.6", weight: 51.060 },
+      { id: "200-16", diameter: "200 مم", sortOrder: 200, inch: "8 بوصة", pressure: "16 bar", thickness: "14.9", weight: 76.800 },
+
+      // 225 مم
+      { id: "225-4", diameter: "225 مم", sortOrder: 225, inch: "9 بوصة", pressure: "4 bar", thickness: "4.5", weight: 28.200 },
+      { id: "225-6", diameter: "225 مم", sortOrder: 225, inch: "9 بوصة", pressure: "6 bar", thickness: "6.6", weight: 40.560 },
+      { id: "225-10", diameter: "225 مم", sortOrder: 225, inch: "9 بوصة", pressure: "10 bar", thickness: "10.8", weight: 64.800 },
+      { id: "225-16", diameter: "225 مم", sortOrder: 225, inch: "9 بوصة", pressure: "16 bar", thickness: "16.7", weight: 96.600 },
+
+      // 250 مم
+      { id: "250-4", diameter: "250 مم", sortOrder: 250, inch: "10 بوصة", pressure: "4 bar", thickness: "4.9", weight: 33.900 },
+      { id: "250-6", diameter: "250 مم", sortOrder: 250, inch: "10 بوصة", pressure: "6 bar", thickness: "7.3", weight: 49.860 },
+      { id: "250-10", diameter: "250 مم", sortOrder: 250, inch: "10 بوصة", pressure: "10 bar", thickness: "11.9", weight: 79.200 },
+      { id: "250-16", diameter: "250 مم", sortOrder: 250, inch: "10 بوصة", pressure: "16 bar", thickness: "18.6", weight: 119.400 },
+
+      // 280 مم
+      { id: "280-4", diameter: "280 مم", sortOrder: 280, inch: "11 بوصة", pressure: "4 bar", thickness: "5.5", weight: 42.660 },
+      { id: "280-6", diameter: "280 مم", sortOrder: 280, inch: "11 بوصة", pressure: "6 bar", thickness: "8.2", weight: 62.400 },
+      { id: "280-10", diameter: "280 مم", sortOrder: 280, inch: "11 بوصة", pressure: "10 bar", thickness: "13.4", weight: 99.600 },
+      { id: "280-16", diameter: "280 مم", sortOrder: 280, inch: "11 بوصة", pressure: "16 bar", thickness: "20.8", weight: 149.400 },
+
+      // 315 مم
+      { id: "315-4", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "4 bar", thickness: "6.2", weight: 54.120 },
+      { id: "315-6", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "6 bar", thickness: "9.2", weight: 79.200 },
+      { id: "315-10", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "10 bar", thickness: "15.0", weight: 125.400 },
+      { id: "315-16", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "16 bar", thickness: "23.4", weight: 189.000 },
+
+      // مواسير قلاوظ (4 bar)
+      { id: "thread-1", diameter: "1 بوصة قلاوظ", sortOrder: 401, inch: "1 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 2.820 },
+      { id: "thread-1.5", diameter: "1.5 بوصة قلاوظ", sortOrder: 402, inch: "1.5 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 4.890 },
+      { id: "thread-2", diameter: "2 بوصة قلاوظ", sortOrder: 403, inch: "2 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 7.500 }
+    ];
+
+    let pipesData = [];
+    let pricePerKg = defaultPricePerKg;
+    let currentQty = 1;
+    let cart = [];
+
+    function loadState() {
+      try {
+        const savedPrice = localStorage.getItem(STORAGE_KEY_PRICE);
+        pricePerKg = savedPrice && !isNaN(parseFloat(savedPrice)) ? parseFloat(savedPrice) : defaultPricePerKg;
+
+        const savedPipes = localStorage.getItem(STORAGE_KEY_PIPES);
+        const parsed = savedPipes ? JSON.parse(savedPipes) : null;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          pipesData = parsed;
+        } else {
+          pipesData = JSON.parse(JSON.stringify(defaultPipesData));
+          localStorage.setItem(STORAGE_KEY_PIPES, JSON.stringify(pipesData));
+        }
+      } catch (e) {
+        pipesData = JSON.parse(JSON.stringify(defaultPipesData));
+        pricePerKg = defaultPricePerKg;
+      }
+      document.getElementById("kg-price-input").value = pricePerKg;
+    }
+
+    function calcPipePrice(weight) {
+      return Math.round(weight * pricePerKg);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    // Populate Dropdowns
+    function populateDiameters() {
+      const select = document.getElementById("select-diameter");
+      const uniqueMap = new Map();
+      pipesData.forEach(p => {
+        if (!uniqueMap.has(p.diameter)) {
+          uniqueMap.set(p.diameter, p.sortOrder || 999);
+        }
+      });
+
+      const sortedDiameters = Array.from(uniqueMap.entries())
+        .sort((a, b) => a[1] - b[1])
+        .map(entry => entry[0]);
+
+      select.innerHTML = sortedDiameters.map(d => `<option value="${d}">${d}</option>`).join("");
+      onDiameterChange();
+    }
+
+    function onDiameterChange() {
+      const selectedDiameter = document.getElementById("select-diameter").value;
+      const pressureSelect = document.getElementById("select-pressure");
+      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4 };
+
+      const matching = pipesData
+        .filter(p => p.diameter === selectedDiameter)
+        .sort((a, b) => (pressureOrder[a.pressure] || 9) - (pressureOrder[b.pressure] || 9));
+
+      pressureSelect.innerHTML = matching.map(p => {
+        const thickLabel = p.thickness === "قلاوظ" || p.thickness === "قياسي" ? p.thickness : `سُمك ${p.thickness} مم`;
+        return `<option value="${p.id}">${p.pressure} — (${thickLabel})</option>`;
+      }).join("");
+
+      updateCalculatorDisplay();
+    }
+
+    function getSelectedPipe() {
+      const id = document.getElementById("select-pressure").value;
+      return pipesData.find(p => p.id === id) || pipesData[0];
+    }
+
+    function updateCalculatorDisplay() {
+      const pipe = getSelectedPipe();
+      if (!pipe) return;
+
+      const unitPrice = calcPipePrice(pipe.weight);
+      const subtotal = unitPrice * currentQty;
+
+      document.getElementById("res-inch").textContent = pipe.inch || "-";
+      document.getElementById("res-thickness").textContent = pipe.thickness === "قلاوظ" || pipe.thickness === "قياسي" ? pipe.thickness : `${pipe.thickness} مم`;
+      document.getElementById("res-weight").textContent = `${pipe.weight.toFixed(3)} كجم`;
+      document.getElementById("res-price").textContent = `${unitPrice.toLocaleString("ar-EG")} ج.م`;
+      document.getElementById("res-subtotal").textContent = `${subtotal.toLocaleString("ar-EG")} ج.م`;
+    }
+
+    function changeQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      document.getElementById("calc-qty").textContent = currentQty;
+      updateCalculatorDisplay();
+    }
+
+    // Render Table
+    function renderTable() {
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const pFilter = document.getElementById("filter-pressure").value;
+      const tbody = document.getElementById("pipes-table-body");
+      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4 };
+
+      const filtered = pipesData
+        .filter(p => {
+          const matchSearch = p.diameter.toLowerCase().includes(query) || (p.inch && p.inch.toLowerCase().includes(query));
+          const matchPressure = pFilter === "all" || p.pressure === pFilter;
+          return matchSearch && matchPressure;
+        })
+        .sort((a, b) => (a.sortOrder - b.sortOrder) || ((pressureOrder[a.pressure] || 9) - (pressureOrder[b.pressure] || 9)));
+
+      tbody.innerHTML = filtered.map(p => {
+        const price = calcPipePrice(p.weight);
+        return `
+          <tr>
+            <td><strong>${p.diameter}</strong></td>
+            <td>${p.inch || "-"}</td>
+            <td><span class="pill">${p.pressure}</span></td>
+            <td>${p.thickness}</td>
+            <td>${p.weight.toFixed(3)}</td>
+            <td><strong style="color:var(--accent);">${price.toLocaleString("ar-EG")} ج.م</strong></td>
+            <td>
+              <button class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="quickAdd('${p.id}')">+ أضف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Cart / Quote Functions
+    function addSelectedToCart() {
+      const pipe = getSelectedPipe();
+      if (!pipe) return;
+      addToCart(pipe.id, currentQty);
+      currentQty = 1;
+      document.getElementById("calc-qty").textContent = 1;
+      updateCalculatorDisplay();
+    }
+
+    function quickAdd(id) {
+      addToCart(id, 1);
+    }
+
+    function addToCart(id, qty) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id, qty });
+      }
+      updateCartBadge();
+      showToast("تمت الإضافة إلى المقايسة بنجاح ✓");
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalItems;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById("cart-modal").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-modal").classList.remove("open");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      const summary = document.getElementById("cart-summary");
+      const actions = document.getElementById("cart-actions");
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px 0;">المقايسة فارغة حالياً. اختر المقاسات المطلوبة وأضفها هنا.</p>`;
+        summary.style.display = "none";
+        actions.style.display = "none";
+        return;
+      }
+
+      let totalCount = 0;
+      let totalWeight = 0;
+      let totalPrice = 0;
+
+      container.innerHTML = cart.map((item, idx) => {
+        const pipe = pipesData.find(p => p.id === item.id);
+        if (!pipe) return "";
+        const unitPrice = calcPipePrice(pipe.weight);
+        const linePrice = unitPrice * item.qty;
+        const lineWeight = pipe.weight * item.qty;
+
+        totalCount += item.qty;
+        totalWeight += lineWeight;
+        totalPrice += linePrice;
+
+        return `
+          <div class="cart-item">
+            <div>
+              <strong style="font-size:14px; color:var(--primary);">${pipe.diameter} (${pipe.pressure})</strong>
+              <div style="font-size:12px; color:var(--text-muted);">
+                العدد: ${item.qty} × ${unitPrice.toLocaleString("ar-EG")} ج.م | الوزن: ${lineWeight.toFixed(2)} كجم
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="color:var(--accent); font-size:14px;">${linePrice.toLocaleString("ar-EG")} ج.م</strong>
+              <button class="btn btn-outline" style="padding:4px 8px; color:var(--danger);" onclick="removeCartItem(${idx})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("sum-count").textContent = `${totalCount} ماسورة`;
+      document.getElementById("sum-weight-kg").textContent = `${totalWeight.toFixed(2)} كجم`;
+      document.getElementById("sum-weight-ton").textContent = `${(totalWeight / 1000).toFixed(3)} طن`;
+      document.getElementById("sum-total-price").textContent = `${totalPrice.toLocaleString("ar-EG")} ج.م`;
+
+      summary.style.display = "block";
+      actions.style.display = "flex";
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartBadge();
+      renderCart();
+    }
+
+    function sendWhatsAppQuote() {
+      if (cart.length === 0) return;
+
+      let lines = [
+        "*طلب عرض سعر - شركة القاهرة لتصنيع المواسير البلاستيك uPVC*",
+        "----------------------------------"
+      ];
+
+      let totalCount = 0;
+      let totalWeight = 0;
+      let totalPrice = 0;
+
+      cart.forEach((item, i) => {
+        const pipe = pipesData.find(p => p.id === item.id);
+        if (!pipe) return;
+        const unitPrice = calcPipePrice(pipe.weight);
+        const linePrice = unitPrice * item.qty;
+        const lineWeight = pipe.weight * item.qty;
+
+        totalCount += item.qty;
+        totalWeight += lineWeight;
+        totalPrice += linePrice;
+
+        lines.push(`${i + 1}. قطر ${pipe.diameter} (${pipe.pressure}) — العدد: ${item.qty} — السعر: ${linePrice.toLocaleString("ar-EG")} ج.م`);
+      });
+
+      lines.push("----------------------------------");
+      lines.push(`*إجمالي المواسير:* ${totalCount} ماسورة`);
+      lines.push(`*إجمالي الوزن:* ${totalWeight.toFixed(2)} كجم (${(totalWeight / 1000).toFixed(3)} طن)`);
+      lines.push(`*الإجمالي النهائي:* ${totalPrice.toLocaleString("ar-EG")} ج.م`);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    // Admin Functions
+    function toggleAdminAuth() {
+      const panel = document.getElementById("admin-section");
+      if (panel.classList.contains("active")) {
+        panel.classList.remove("active");
+        return;
+      }
+      const pin = prompt("أدخل رمز إدارة المصنع:");
+      if (pin === ADMIN_PIN) {
+        panel.classList.add("active");
+        panel.scrollIntoView({ behavior: "smooth" });
+      } else if (pin !== null) {
+        alert("رمز الإدارة غير صحيح!");
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById("admin-section").classList.remove("active");
+    }
+
+    function updateKgPrice() {
+      const val = parseFloat(document.getElementById("kg-price-input").value);
+      if (isNaN(val) || val <= 0) {
+        alert("يرجى إدخال سعر كيلو صحيح أكبر من الصفر.");
+        return;
+      }
+      pricePerKg = val;
+      localStorage.setItem(STORAGE_KEY_PRICE, pricePerKg.toString());
+      updateCalculatorDisplay();
+      renderTable();
+      showToast(`تم تحديث سعر الكيلو إلى ${pricePerKg} ج.م ✓`);
+    }
+
+    function addOrUpdatePipe() {
+      const diameter = document.getElementById("new-diameter").value.trim();
+      const pressure = document.getElementById("new-pressure").value;
+      const thickness = document.getElementById("new-thickness").value.trim() || "قياسي";
+      const weight = parseFloat(document.getElementById("new-weight").value);
+      const inch = document.getElementById("new-inch").value.trim() || "-";
+
+      if (!diameter || isNaN(weight) || weight <= 0) {
+        alert("يرجى إدخال القطر والوزن بشكل صحيح.");
+        return;
+      }
+
+      const numMatch = diameter.match(/\d+/);
+      const sortOrder = numMatch ? parseInt(numMatch[0], 10) : 500;
+      const existingIdx = pipesData.findIndex(p => p.diameter === diameter && p.pressure === pressure);
+
+      if (existingIdx >= 0) {
+        pipesData[existingIdx].thickness = thickness;
+        pipesData[existingIdx].weight = weight;
+        pipesData[existingIdx].inch = inch;
+      } else {
+        pipesData.push({
+          id: `custom-${Date.now()}`,
+          diameter,
+          sortOrder,
+          inch,
+          pressure,
+          thickness,
+          weight
+        });
+      }
+
+      localStorage.setItem(STORAGE_KEY_PIPES, JSON.stringify(pipesData));
+      populateDiameters();
+      renderTable();
+      showToast("تم حفظ المقاس والوزن بنجاح ✓");
+    }
+
+    function resetDefaultData() {
+      if (!confirm("هل تريد استعادة أوزان الجدول الافتراضية؟")) return;
+      pipesData = JSON.parse(JSON.stringify(defaultPipesData));
+      localStorage.setItem(STORAGE_KEY_PIPES, JSON.stringify(pipesData));
+      populateDiameters();
+      renderTable();
+      showToast("تمت استعادة البيانات الافتراضية ✓");
+    }
+
+    // Initialize
+    loadState();
+    populateDiameters();
+    renderTable();
+  </script>
+</body>
+</html>
