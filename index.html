@@ -804,7 +804,7 @@
           <input type="number" id="kg-price-low-input" step="0.5" min="1" />
         </div>
         <div>
-          <label for="kg-price-high-input">سعر الكيلو لضغط (10 bar و 16 bar) بالجنيه:</label>
+          <label for="kg-price-high-input">سعر الكيلو لضغط (10 bar و 16 bar والقلاوظ) بالجنيه:</label>
           <input type="number" id="kg-price-high-input" step="0.5" min="1" />
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -829,6 +829,7 @@
               <option value="6 bar">6 bar</option>
               <option value="10 bar">10 bar</option>
               <option value="16 bar">16 bar</option>
+              <option value="قلاوظ">قلاوظ</option>
             </select>
           </div>
           <div>
@@ -923,11 +924,12 @@
       <div class="filter-bar">
         <input type="text" id="search-input" placeholder="ابحث بالقطر (مثل: 110 أو 160 أو قلاوظ)..." oninput="renderTable()" />
         <select id="filter-pressure" onchange="renderTable()">
-          <option value="all">كل الضغوط (4 - 16 bar)</option>
+          <option value="all">كل الضغوط والأنواع</option>
           <option value="4 bar">ضغط 4 bar</option>
           <option value="6 bar">ضغط 6 bar</option>
           <option value="10 bar">ضغط 10 bar</option>
           <option value="16 bar">ضغط 16 bar</option>
+          <option value="قلاوظ">مواسير قلاوظ</option>
         </select>
       </div>
 
@@ -937,7 +939,7 @@
             <tr>
               <th>القطر الخارجي</th>
               <th>بوصة</th>
-              <th>الضغط</th>
+              <th>الضغط / النوع</th>
               <th>السُمك (مم)</th>
               <th>وزن الماسورة (كجم)</th>
               <th>سعر الماسورة</th>
@@ -1065,13 +1067,13 @@
   </footer>
 
   <script>
-    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v2";
-    const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v2";   // 4 bar & 6 bar
-    const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v2"; // 10 bar & 16 bar
+    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v4";
+    const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v4";   // 4 bar & 6 bar
+    const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v4"; // 10 bar, 16 bar & قلاوظ
     const ADMIN_PIN = "Mostafa123#";
 
     const defaultPriceLowBar = 54;  // 4 bar & 6 bar
-    const defaultPriceHighBar = 58; // 10 bar & 16 bar
+    const defaultPriceHighBar = 58; // 10 bar, 16 bar & قلاوظ
 
     const defaultPipesData = [
       // 50 مم
@@ -1144,10 +1146,10 @@
       { id: "315-10", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "10 bar", thickness: "15.0", weight: 125.400 },
       { id: "315-16", diameter: "315 مم", sortOrder: 315, inch: "12 بوصة", pressure: "16 bar", thickness: "23.4", weight: 189.000 },
 
-      // مواسير قلاوظ (4 bar)
-      { id: "thread-1", diameter: "1 بوصة قلاوظ", sortOrder: 401, inch: "1 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 2.820 },
-      { id: "thread-1.5", diameter: "1.5 بوصة قلاوظ", sortOrder: 402, inch: "1.5 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 4.890 },
-      { id: "thread-2", diameter: "2 بوصة قلاوظ", sortOrder: 403, inch: "2 بوصة", pressure: "4 bar", thickness: "قلاوظ", weight: 7.500 }
+      // مواسير قلاوظ (تسعيرها مع 10 بار)
+      { id: "thread-1", diameter: "1 بوصة قلاوظ", sortOrder: 401, inch: "1 بوصة", pressure: "قلاوظ", thickness: "قلاوظ", weight: 2.820 },
+      { id: "thread-1.5", diameter: "1.5 بوصة قلاوظ", sortOrder: 402, inch: "1.5 بوصة", pressure: "قلاوظ", thickness: "قلاوظ", weight: 4.890 },
+      { id: "thread-2", diameter: "2 بوصة قلاوظ", sortOrder: 403, inch: "2 بوصة", pressure: "قلاوظ", thickness: "قلاوظ", weight: 7.500 }
     ];
 
     let pipesData = [];
@@ -1185,7 +1187,7 @@
       if (pressure === "4 bar" || pressure === "6 bar") {
         return priceLowBar;
       }
-      return priceHighBar;
+      return priceHighBar; // 10 bar, 16 bar, قلاوظ
     }
 
     function calcPipePrice(pipe) {
@@ -1221,14 +1223,17 @@
     function onDiameterChange() {
       const selectedDiameter = document.getElementById("select-diameter").value;
       const pressureSelect = document.getElementById("select-pressure");
-      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4 };
+      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4, "قلاوظ": 5 };
 
       const matching = pipesData
         .filter(p => p.diameter === selectedDiameter)
         .sort((a, b) => (pressureOrder[a.pressure] || 9) - (pressureOrder[b.pressure] || 9));
 
       pressureSelect.innerHTML = matching.map(p => {
-        const thickLabel = p.thickness === "قلاوظ" || p.thickness === "قياسي" ? p.thickness : `سُمك ${p.thickness} مم`;
+        if (p.pressure === "قلاوظ") {
+          return `<option value="${p.id}">مواسير قلاوظ (سِن)</option>`;
+        }
+        const thickLabel = p.thickness === "قياسي" ? p.thickness : `سُمك ${p.thickness} مم`;
         return `<option value="${p.id}">${p.pressure} — (${thickLabel})</option>`;
       }).join("");
 
@@ -1264,7 +1269,7 @@
       const query = document.getElementById("search-input").value.trim().toLowerCase();
       const pFilter = document.getElementById("filter-pressure").value;
       const tbody = document.getElementById("pipes-table-body");
-      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4 };
+      const pressureOrder = { "4 bar": 1, "6 bar": 2, "10 bar": 3, "16 bar": 4, "قلاوظ": 5 };
 
       const filtered = pipesData
         .filter(p => {
@@ -1276,7 +1281,7 @@
 
       tbody.innerHTML = filtered.map(p => {
         const price = calcPipePrice(p);
-        const isHigh = p.pressure === "10 bar" || p.pressure === "16 bar";
+        const isHigh = p.pressure === "10 bar" || p.pressure === "16 bar" || p.pressure === "قلاوظ";
         return `
           <tr>
             <td><strong>${p.diameter}</strong></td>
@@ -1358,10 +1363,12 @@
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
+        const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
+
         return `
           <div class="cart-item">
             <div>
-              <strong style="font-size:14px; color:var(--slate-dark);">${pipe.diameter} (${pipe.pressure})</strong>
+              <strong style="font-size:14px; color:var(--slate-dark);">${pipe.diameter}${specText}</strong>
               <div style="font-size:12px; color:var(--text-muted);">
                 العدد: ${item.qty} × ${unitPrice.toLocaleString("ar-EG")} ج.م | الوزن: ${lineWeight.toFixed(2)} كجم
               </div>
@@ -1419,7 +1426,8 @@
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
-        lines.push(`${i + 1}. قطر ${pipe.diameter} (${pipe.pressure}) — العدد: ${item.qty} — السعر: ${linePrice.toLocaleString("ar-EG")} ج.م`);
+        const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
+        lines.push(`${i + 1}. قطر ${pipe.diameter}${specText} — العدد: ${item.qty} — السعر: ${linePrice.toLocaleString("ar-EG")} ج.م`);
       });
 
       lines.push("----------------------------------");
@@ -1467,7 +1475,7 @@
 
       updateCalculatorDisplay();
       renderTable();
-      showToast(`تم التحديث: (4 و6 بار = ${priceLowBar} ج) | (10 و16 بار = ${priceHighBar} ج) ✓`);
+      showToast(`تم التحديث: (4 و6 بار = ${priceLowBar} ج) | (10 و16 بار والقلاوظ = ${priceHighBar} ج) ✓`);
     }
 
     function addOrUpdatePipe() {
