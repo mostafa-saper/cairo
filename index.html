@@ -457,6 +457,11 @@
       color: #0369a1;
     }
 
+    .pill-high {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
     /* Admin Panel */
     .admin-panel {
       display: none;
@@ -469,10 +474,10 @@
     }
 
     .admin-price-box {
-      display: flex;
-      align-items: flex-end;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      flex-wrap: wrap;
+      align-items: end;
       background: #fff;
       padding: 14px;
       border-radius: 10px;
@@ -480,14 +485,9 @@
       margin-bottom: 16px;
     }
 
-    .admin-price-box div {
-      flex: 1;
-      min-width: 180px;
-    }
-
     .admin-price-box label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 6px;
@@ -611,11 +611,17 @@
 
       <div class="admin-price-box">
         <div>
-          <label for="kg-price-input">سعر الكيلو الخام الحالي (جنيه مصري):</label>
-          <input type="number" id="kg-price-input" step="0.5" min="1" />
+          <label for="kg-price-low-input">سعر الكيلو لضغط (4 bar و 6 bar) بالجنيه:</label>
+          <input type="number" id="kg-price-low-input" step="0.5" min="1" />
         </div>
-        <button class="btn btn-accent" onclick="updateKgPrice()">تحديث السعر لجميع المواسير</button>
-        <button class="btn btn-outline" onclick="resetDefaultData()">استعادة أوزان الجدول الافتراضية</button>
+        <div>
+          <label for="kg-price-high-input">سعر الكيلو لضغط (10 bar و 16 bar) بالجنيه:</label>
+          <input type="number" id="kg-price-high-input" step="0.5" min="1" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-accent" style="flex:1;" onclick="updateKgPrices()">تحديث الأسعار</button>
+          <button class="btn btn-outline" onclick="resetDefaultData()">استعادة الافتراضي</button>
+        </div>
       </div>
 
       <details>
@@ -792,14 +798,17 @@
   </footer>
 
   <script>
-    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v1";
-    const STORAGE_KEY_PRICE = "cairoPlast_kgPrice_v1";
+    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v2";
+    const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v2";   // 4 bar & 6 bar
+    const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v2"; // 10 bar & 16 bar
     const ADMIN_PIN = "1234";
     const WHATSAPP_NUMBER = "201026657897";
 
-    const defaultPricePerKg = 58;
+    // الأسعار الافتراضية للكيلو حسب الضغط
+    const defaultPriceLowBar = 54;  // 4 bar & 6 bar
+    const defaultPriceHighBar = 58; // 10 bar & 16 bar
 
-    // البيانات والأوزان المطابقة تماماً لجدول أسعار شركة القاهرة
+    // البيانات والأوزان المطابقة لجدول أسعار شركة القاهرة
     const defaultPipesData = [
       // 50 مم
       { id: "50-6", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "6 bar", thickness: "1.8", weight: 2.532 },
@@ -878,14 +887,18 @@
     ];
 
     let pipesData = [];
-    let pricePerKg = defaultPricePerKg;
+    let priceLowBar = defaultPriceLowBar;
+    let priceHighBar = defaultPriceHighBar;
     let currentQty = 1;
     let cart = [];
 
     function loadState() {
       try {
-        const savedPrice = localStorage.getItem(STORAGE_KEY_PRICE);
-        pricePerKg = savedPrice && !isNaN(parseFloat(savedPrice)) ? parseFloat(savedPrice) : defaultPricePerKg;
+        const savedLow = localStorage.getItem(STORAGE_KEY_PRICE_LOW);
+        priceLowBar = savedLow && !isNaN(parseFloat(savedLow)) ? parseFloat(savedLow) : defaultPriceLowBar;
+
+        const savedHigh = localStorage.getItem(STORAGE_KEY_PRICE_HIGH);
+        priceHighBar = savedHigh && !isNaN(parseFloat(savedHigh)) ? parseFloat(savedHigh) : defaultPriceHighBar;
 
         const savedPipes = localStorage.getItem(STORAGE_KEY_PIPES);
         const parsed = savedPipes ? JSON.parse(savedPipes) : null;
@@ -897,13 +910,23 @@
         }
       } catch (e) {
         pipesData = JSON.parse(JSON.stringify(defaultPipesData));
-        pricePerKg = defaultPricePerKg;
+        priceLowBar = defaultPriceLowBar;
+        priceHighBar = defaultPriceHighBar;
       }
-      document.getElementById("kg-price-input").value = pricePerKg;
+      document.getElementById("kg-price-low-input").value = priceLowBar;
+      document.getElementById("kg-price-high-input").value = priceHighBar;
     }
 
-    function calcPipePrice(weight) {
-      return Math.round(weight * pricePerKg);
+    function getKgPriceForPressure(pressure) {
+      if (pressure === "4 bar" || pressure === "6 bar") {
+        return priceLowBar;
+      }
+      return priceHighBar;
+    }
+
+    function calcPipePrice(pipe) {
+      const kgPrice = getKgPriceForPressure(pipe.pressure);
+      return Math.round(pipe.weight * kgPrice);
     }
 
     function showToast(msg) {
@@ -958,7 +981,7 @@
       const pipe = getSelectedPipe();
       if (!pipe) return;
 
-      const unitPrice = calcPipePrice(pipe.weight);
+      const unitPrice = calcPipePrice(pipe);
       const subtotal = unitPrice * currentQty;
 
       document.getElementById("res-inch").textContent = pipe.inch || "-";
@@ -990,12 +1013,13 @@
         .sort((a, b) => (a.sortOrder - b.sortOrder) || ((pressureOrder[a.pressure] || 9) - (pressureOrder[b.pressure] || 9)));
 
       tbody.innerHTML = filtered.map(p => {
-        const price = calcPipePrice(p.weight);
+        const price = calcPipePrice(p);
+        const isHigh = p.pressure === "10 bar" || p.pressure === "16 bar";
         return `
           <tr>
             <td><strong>${p.diameter}</strong></td>
             <td>${p.inch || "-"}</td>
-            <td><span class="pill">${p.pressure}</span></td>
+            <td><span class="pill ${isHigh ? "pill-high" : ""}">${p.pressure}</span></td>
             <td>${p.thickness}</td>
             <td>${p.weight.toFixed(3)}</td>
             <td><strong style="color:var(--accent);">${price.toLocaleString("ar-EG")} ج.م</strong></td>
@@ -1065,7 +1089,7 @@
       container.innerHTML = cart.map((item, idx) => {
         const pipe = pipesData.find(p => p.id === item.id);
         if (!pipe) return "";
-        const unitPrice = calcPipePrice(pipe.weight);
+        const unitPrice = calcPipePrice(pipe);
         const linePrice = unitPrice * item.qty;
         const lineWeight = pipe.weight * item.qty;
 
@@ -1125,7 +1149,7 @@
       cart.forEach((item, i) => {
         const pipe = pipesData.find(p => p.id === item.id);
         if (!pipe) return;
-        const unitPrice = calcPipePrice(pipe.weight);
+        const unitPrice = calcPipePrice(pipe);
         const linePrice = unitPrice * item.qty;
         const lineWeight = pipe.weight * item.qty;
 
@@ -1165,17 +1189,23 @@
       document.getElementById("admin-section").classList.remove("active");
     }
 
-    function updateKgPrice() {
-      const val = parseFloat(document.getElementById("kg-price-input").value);
-      if (isNaN(val) || val <= 0) {
-        alert("يرجى إدخال سعر كيلو صحيح أكبر من الصفر.");
+    function updateKgPrices() {
+      const valLow = parseFloat(document.getElementById("kg-price-low-input").value);
+      const valHigh = parseFloat(document.getElementById("kg-price-high-input").value);
+
+      if (isNaN(valLow) || valLow <= 0 || isNaN(valHigh) || valHigh <= 0) {
+        alert("يرجى إدخال أسعار صحيحة أكبر من الصفر.");
         return;
       }
-      pricePerKg = val;
-      localStorage.setItem(STORAGE_KEY_PRICE, pricePerKg.toString());
+
+      priceLowBar = valLow;
+      priceHighBar = valHigh;
+      localStorage.setItem(STORAGE_KEY_PRICE_LOW, priceLowBar.toString());
+      localStorage.setItem(STORAGE_KEY_PRICE_HIGH, priceHighBar.toString());
+
       updateCalculatorDisplay();
       renderTable();
-      showToast(`تم تحديث سعر الكيلو إلى ${pricePerKg} ج.م ✓`);
+      showToast(`تم التحديث: (4 و6 بار = ${priceLowBar} ج) | (10 و16 بار = ${priceHighBar} ج) ✓`);
     }
 
     function addOrUpdatePipe() {
@@ -1217,12 +1247,21 @@
     }
 
     function resetDefaultData() {
-      if (!confirm("هل تريد استعادة أوزان الجدول الافتراضية؟")) return;
+      if (!confirm("هل تريد استعادة أوزان وأسعار الجدول الافتراضية؟")) return;
       pipesData = JSON.parse(JSON.stringify(defaultPipesData));
+      priceLowBar = defaultPriceLowBar;
+      priceHighBar = defaultPriceHighBar;
+
       localStorage.setItem(STORAGE_KEY_PIPES, JSON.stringify(pipesData));
+      localStorage.setItem(STORAGE_KEY_PRICE_LOW, priceLowBar.toString());
+      localStorage.setItem(STORAGE_KEY_PRICE_HIGH, priceHighBar.toString());
+
+      document.getElementById("kg-price-low-input").value = priceLowBar;
+      document.getElementById("kg-price-high-input").value = priceHighBar;
+
       populateDiameters();
       renderTable();
-      showToast("تمت استعادة البيانات الافتراضية ✓");
+      showToast("تمت استعادة البيانات والأسعار الافتراضية ✓");
     }
 
     // Initialize
