@@ -17,6 +17,7 @@
       --border: #cbd5e1;
       --success: #16a34a;
       --whatsapp: #25d366;
+      --whatsapp-dark: #128c7e;
       --danger: #dc2626;
       --radius: 14px;
       --shadow: 0 4px 16px rgba(15, 41, 66, 0.08);
@@ -151,7 +152,7 @@
     }
 
     .btn-whatsapp:hover {
-      filter: brightness(0.95);
+      background: var(--whatsapp-dark);
     }
 
     .badge {
@@ -562,7 +563,7 @@
       border-radius: 16px;
       width: 100%;
       max-width: 560px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
@@ -591,20 +592,64 @@
       margin-bottom: 6px;
     }
 
-    .sales-select-box {
+    .whatsapp-send-section {
       background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 12px;
-      border-radius: 10px;
+      border: 1.5px solid #86efac;
+      padding: 14px;
+      border-radius: 12px;
       margin-bottom: 12px;
     }
 
-    .sales-select-box label {
-      display: block;
+    .whatsapp-send-title {
       font-size: 13px;
       font-weight: 800;
       color: #166534;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
+      display: block;
+      text-align: center;
+    }
+
+    .whatsapp-reps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .whatsapp-reps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wa-rep-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 6px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-rep-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .wa-rep-btn strong {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .wa-rep-btn span {
+      font-size: 12px;
+      opacity: 0.95;
+      direction: ltr;
     }
 
     .toast {
@@ -900,20 +945,29 @@
       </div>
 
       <div id="cart-actions" style="display:none;">
-        <div class="sales-select-box">
-          <label for="sales-rep-select">اختر مسؤول المبيعات لإرسال المقايسة عبر واتساب:</label>
-          <select id="sales-rep-select">
-            <option value="201026657897">مصطفى محمد — 01026657897</option>
-            <option value="201000045776">أحمد سكر — 01000045776</option>
-            <option value="201020508446">طارق عوض — 01020508446</option>
-            <option value="201050095209">محمود سكر — 01050095209</option>
-          </select>
+        <div class="whatsapp-send-section">
+          <span class="whatsapp-send-title">📲 اضغط على اسم مسؤول المبيعات لإرسال المقايسة إليه عبر واتساب:</span>
+          <div class="whatsapp-reps-grid">
+            <button type="button" class="wa-rep-btn" onclick="sendWhatsAppQuote('201026657897', 'مصطفى محمد')">
+              <strong>💬 مصطفى محمد</strong>
+              <span>01026657897</span>
+            </button>
+            <button type="button" class="wa-rep-btn" onclick="sendWhatsAppQuote('201000045776', 'أحمد سكر')">
+              <strong>💬 أحمد سكر</strong>
+              <span>01000045776</span>
+            </button>
+            <button type="button" class="wa-rep-btn" onclick="sendWhatsAppQuote('201020508446', 'طارق عوض')">
+              <strong>💬 طارق عوض</strong>
+              <span>01020508446</span>
+            </button>
+            <button type="button" class="wa-rep-btn" onclick="sendWhatsAppQuote('201050095209', 'محمود سكر')">
+              <strong>💬 محمود سكر</strong>
+              <span>01050095209</span>
+            </button>
+          </div>
         </div>
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-whatsapp" style="flex:2;" onclick="sendWhatsAppQuote()">📲 إرسال المقايسة عبر واتساب</button>
-          <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">إفراغ</button>
-        </div>
+        <button class="btn btn-outline" style="width:100%; color:var(--danger);" onclick="clearCart()">🗑️ إفراغ المقايسة</button>
       </div>
     </div>
   </div>
@@ -1266,13 +1320,12 @@
       renderCart();
     }
 
-    function sendWhatsAppQuote() {
+    function sendWhatsAppQuote(phoneNumber, repName) {
       if (cart.length === 0) return;
 
-      const selectedNumber = document.getElementById("sales-rep-select").value;
-
       let lines = [
-        "*طلب عرض سعر - شركة القاهرة لتصنيع المواسير البلاستيك uPVC*",
+        `*طلب عرض سعر - شركة القاهرة لتصنيع المواسير البلاستيك uPVC*`,
+        `*موجه إلى:* أ/ ${repName}`,
         "----------------------------------"
       ];
 
@@ -1299,7 +1352,7 @@
       lines.push(`*إجمالي الوزن:* ${totalWeight.toFixed(2)} كجم (${(totalWeight / 1000).toFixed(3)} طن)`);
       lines.push(`*الإجمالي النهائي:* ${totalPrice.toLocaleString("ar-EG")} ج.م`);
 
-      const url = `https://wa.me/${selectedNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
     }
 
