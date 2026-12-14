@@ -1427,7 +1427,7 @@
         totalPrice += linePrice;
 
         const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
-        lines.push(`${i + 1}. قطر ${pipe.diameter}${specText} — العدد: ${item.qty} — السعر: ${linePrice.toLocaleString("ar-EG")} ج.م`);
+        lines.push(`${i + 1}. قطر ${pipe.diameter}${specText} — العدد: ${item.qty} — سعر الماسورة: ${unitPrice.toLocaleString("ar-EG")} ج.م — الإجمالي: ${linePrice.toLocaleString("ar-EG")} ج.م`);
       });
 
       lines.push("----------------------------------");
