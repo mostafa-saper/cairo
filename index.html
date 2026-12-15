@@ -431,6 +431,65 @@
       font-size: 12px;
     }
 
+    /* Location & Address Box */
+    .location-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1.5px dashed var(--teal-border);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .address-details {
+      background: linear-gradient(135deg, #f4fbfb 0%, #eef9f9 100%);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .address-details h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .address-details p {
+      font-size: 13.5px;
+      color: var(--slate);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 210px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .location-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 680px) {
       .grid-2, .grid-3 {
         grid-template-columns: 1fr;
@@ -1030,6 +1089,7 @@
       <div class="header-actions">
         <a href="catalog.pdf" target="_blank" class="btn btn-outline">📖 الكتالوج</a>
         <a href="#portfolio-section" class="btn btn-outline">📂 سابقة الأعمال</a>
+        <a href="#contact-section" class="btn btn-outline">📞 تواصل معنا</a>
         <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
         <button class="btn btn-teal" onclick="openCart()">
           🛒 المقايسة <span class="badge" id="cart-count">0</span>
@@ -1363,10 +1423,10 @@
       </div>
     </section>
 
-    <!-- Sales Team Contact Section -->
-    <section class="card">
+    <!-- Sales Team & Factory Location Section -->
+    <section class="card" id="contact-section">
       <div class="section-header">
-        <h3>📞 تواصل مع إدارة المبيعات والطلبات</h3>
+        <h3>📞 تواصل مع إدارة المبيعات وموقع المصنع</h3>
         <span style="font-size:12px; color:var(--text-muted);">متاحون للرد على استفساراتكم وطلبات التوريد</span>
       </div>
 
@@ -1413,6 +1473,29 @@
             <a href="tel:01050095209" class="btn btn-primary">📞 اتصال</a>
             <a href="https://wa.me/201050095209" target="_blank" class="btn btn-whatsapp">💬 واتساب</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Factory Address & Map -->
+      <div class="location-box">
+        <div class="address-details">
+          <h4>📍 عنوان المصنع والموقع (Location)</h4>
+          <p>
+            <strong>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</strong><br />
+            المنطقة الصناعية — القاهرة / مصر
+          </p>
+          <a href="https://maps.google.com/?q=Cairo+Egypt" target="_blank" rel="noopener" class="btn btn-teal" style="width:100%;">
+            🗺️ فتح موقع المصنع على خرائط جوجل (Google Maps)
+          </a>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=Cairo,%20Egypt&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="خريطة موقع شركة القاهرة لتصنيع المواسير البلاستيك uPVC">
+          </iframe>
         </div>
       </div>
     </section>
@@ -1555,6 +1638,9 @@
     <div class="container">
       <p style="margin-bottom:6px; font-weight:700; color:var(--slate-dark);">
         للمبيعات والطلبات: مصطفى محمد (01026657897) • أحمد سكر (01000045776) • طارق عوض (01020508446) • محمود سكر (01050095209)
+      </p>
+      <p style="margin-bottom:6px; color:var(--slate);">
+        📍 العنوان: المنطقة الصناعية — القاهرة / مصر
       </p>
       <p>© 2026 شركة القاهرة لتصنيع المواسير البلاستيك uPVC - جميع الحقوق محفوظة</p>
     </div>
