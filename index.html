@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
       --teal: #00b5b8;
@@ -123,6 +124,11 @@
       transition: all 0.2s;
       text-decoration: none;
       white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .btn-outline {
@@ -675,8 +681,8 @@
       background: #fff;
       border-radius: 18px;
       width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      max-width: 600px;
+      max-height: 92vh;
       overflow-y: auto;
       padding: 20px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
@@ -717,6 +723,15 @@
       display: flex;
       justify-content: space-between;
       margin-bottom: 6px;
+    }
+
+    .invoice-image-banner {
+      background: linear-gradient(135deg, #e6f8f8 0%, #f4fbfb 100%);
+      border: 1.5px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
     }
 
     .whatsapp-send-section {
@@ -777,6 +792,121 @@
       font-size: 12px;
       opacity: 0.95;
       direction: ltr;
+    }
+
+    /* Visual Invoice Receipt Card (Captured as Image) */
+    .invoice-capture-wrapper {
+      background: #e2e8f0;
+      padding: 12px;
+      border-radius: 14px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .invoice-paper {
+      background: #ffffff;
+      color: #1e293b;
+      width: 100%;
+      min-width: 480px;
+      padding: 24px;
+      border-radius: 12px;
+      border-top: 6px solid var(--teal);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .inv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--teal-light);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .inv-company h4 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--slate-dark);
+      margin-bottom: 2px;
+    }
+
+    .inv-company p {
+      font-size: 11px;
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .inv-meta {
+      text-align: left;
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .inv-meta strong {
+      display: block;
+      font-size: 14px;
+      color: var(--teal-dark);
+      margin-bottom: 2px;
+    }
+
+    .inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .inv-table th {
+      background: var(--slate-dark);
+      color: #ffffff;
+      border: none;
+      padding: 9px 6px;
+      font-size: 11px;
+    }
+
+    .inv-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: normal;
+    }
+
+    .inv-totals-box {
+      background: var(--teal-light);
+      border: 1.5px solid var(--teal-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .inv-total-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .inv-total-item strong {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--slate-dark);
+    }
+
+    .inv-total-item.grand strong {
+      font-size: 18px;
+      color: var(--teal-dark);
+    }
+
+    .inv-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
     }
 
     .toast {
@@ -1200,8 +1330,19 @@
       </div>
 
       <div id="cart-actions" style="display:none;">
+        <!-- Invoice Image Generator Section -->
+        <div class="invoice-image-banner">
+          <div style="font-size:13px; font-weight:800; color:var(--slate-dark); margin-bottom:8px;">
+            🖼️ إرسال المقايسة كصورة فاتورة رسمية عبر واتساب
+          </div>
+          <button type="button" class="btn btn-teal" style="width:100%;" onclick="openInvoicePreview()">
+            📄 معاينة / حفظ صورة الفاتورة
+          </button>
+        </div>
+
+        <!-- Direct Text WhatsApp Section -->
         <div class="whatsapp-send-section">
-          <span class="whatsapp-send-title">📲 اختر مسؤول المبيعات لإرسال المقايسة إليه عبر واتساب:</span>
+          <span class="whatsapp-send-title">📲 أو أرسل المقايسة رسالة نصية مباشرة لمسؤول المبيعات:</span>
           <div class="whatsapp-reps-grid">
             <button type="button" class="wa-rep-btn" onclick="sendWhatsAppQuote('201026657897', 'مصطفى محمد')">
               <strong>💬 مصطفى محمد</strong>
@@ -1223,6 +1364,77 @@
         </div>
 
         <button class="btn btn-outline" style="width:100%; color:var(--danger);" onclick="clearCart()">🗑️ إفراغ المقايسة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visual Invoice Image Modal -->
+  <div class="modal-backdrop" id="invoice-modal" style="z-index: 250;">
+    <div class="modal-box" style="max-width: 660px;">
+      <div class="section-header">
+        <h3>🖼️ فاتورة مقايسة جاهزة للمشاركة</h3>
+        <button class="btn btn-outline" onclick="closeInvoicePreview()">رجوع</button>
+      </div>
+
+      <div class="invoice-capture-wrapper">
+        <div class="invoice-paper" id="invoice-paper-area">
+          <div class="inv-header">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="LOGO.JPG" alt="Logo" style="height:46px; width:auto; border-radius:8px;" onerror="this.style.display='none'" />
+              <div class="inv-company">
+                <h4>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</h4>
+                <p>مواسير مياه شرب وصرف صحي • تسعير مباشر من المصنع</p>
+              </div>
+            </div>
+            <div class="inv-meta">
+              <strong>بيان مقايسة أسعار</strong>
+              <span id="inv-date">-</span><br />
+              <span id="inv-ref">-</span>
+            </div>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>م</th>
+                <th>البيان والمقاس</th>
+                <th>العدد</th>
+                <th>وزن الوحدة</th>
+                <th>سعر الوحدة</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="inv-table-body"></tbody>
+          </table>
+
+          <div class="inv-totals-box">
+            <div class="inv-total-item">
+              <small>إجمالي المواسير</small>
+              <strong id="inv-total-count">0</strong>
+            </div>
+            <div class="inv-total-item">
+              <small>إجمالي الوزن</small>
+              <strong id="inv-total-weight">0 كجم</strong>
+            </div>
+            <div class="inv-total-item grand">
+              <small>الإجمالي النهائي</small>
+              <strong id="inv-total-price">0 ج.م</strong>
+            </div>
+          </div>
+
+          <div class="inv-footer">
+            المبيعات: مصطفى محمد (01026657897) • أحمد سكر (01000045776) • طارق عوض (01020508446) • محمود سكر (01050095209)
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-whatsapp" id="btn-share-invoice" style="flex:2;" onclick="shareOrDownloadInvoiceImage()">
+          📤 مشاركة / حفظ صورة الفاتورة (PNG)
+        </button>
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closeInvoicePreview()">
+          إغلاق
+        </button>
       </div>
     </div>
   </div>
@@ -1709,6 +1921,117 @@
       cart = [];
       updateCartBadge();
       renderCart();
+    }
+
+    /* Visual Invoice Image Functions */
+    function openInvoicePreview() {
+      if (cart.length === 0) return;
+
+      const now = new Date();
+      document.getElementById("inv-date").textContent = `التاريخ: ${now.toLocaleDateString("ar-EG")}`;
+      document.getElementById("inv-ref").textContent = `رقم البيان: #${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const tbody = document.getElementById("inv-table-body");
+      let totalCount = 0;
+      let totalWeight = 0;
+      let totalPrice = 0;
+
+      tbody.innerHTML = cart.map((item, i) => {
+        const details = resolveCartItemDetails(item);
+        if (!details) return "";
+        const linePrice = details.unitPrice * item.qty;
+        const lineWeight = details.weight * item.qty;
+
+        totalCount += item.qty;
+        totalWeight += lineWeight;
+        totalPrice += linePrice;
+
+        const noteHtml = details.notes
+          ? `<div style="font-size:10px; color:#008f92; font-weight:700; margin-top:2px;">مواصفات: ${details.notes}</div>`
+          : "";
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td style="text-align:right;">
+              <strong>${details.title}</strong>
+              ${noteHtml}
+            </td>
+            <td><strong>${item.qty}</strong></td>
+            <td>${details.weight.toFixed(3)} كجم</td>
+            <td>${details.unitPrice.toLocaleString("ar-EG")} ج.م</td>
+            <td><strong style="color:#008f92;">${linePrice.toLocaleString("ar-EG")} ج.م</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("inv-total-count").textContent = `${totalCount} ماسورة`;
+      document.getElementById("inv-total-weight").textContent = `${totalWeight.toFixed(2)} كجم (${(totalWeight / 1000).toFixed(3)} طن)`;
+      document.getElementById("inv-total-price").textContent = `${totalPrice.toLocaleString("ar-EG")} ج.م`;
+
+      document.getElementById("invoice-modal").classList.add("open");
+    }
+
+    function closeInvoicePreview() {
+      document.getElementById("invoice-modal").classList.remove("open");
+    }
+
+    async function shareOrDownloadInvoiceImage() {
+      const target = document.getElementById("invoice-paper-area");
+      const btn = document.getElementById("btn-share-invoice");
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري تجهيز صورة الفاتورة...";
+
+      try {
+        const canvas = await html2canvas(target, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+          useCORS: true
+        });
+
+        canvas.toBlob(async (blob) => {
+          const fileName = `مقايسة_شركة_القاهرة_${Date.now()}.png`;
+          const file = new File([blob], fileName, { type: "image/png" });
+
+          // Use native mobile share if supported (allows sending directly to WhatsApp)
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "فاتورة مقايسة - شركة القاهرة للمواسير البلاستيك",
+                text: "مقايسة أسعار شركة القاهرة لتصنيع المواسير البلاستيك uPVC"
+              });
+              showToast("تمت مشاركة صورة الفاتورة بنجاح ✓");
+            } catch (shareErr) {
+              if (shareErr.name !== "AbortError") {
+                triggerBlobDownload(blob, fileName);
+              }
+            }
+          } else {
+            triggerBlobDownload(blob, fileName);
+          }
+
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }, "image/png");
+      } catch (err) {
+        alert("حدث خطأ أثناء تجهيز الصورة. يرجى المحاولة مرة أخرى.");
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل صورة الفاتورة بنجاح — يمكنك إرفاقها في واتساب الآن ✓");
     }
 
     function sendWhatsAppQuote(phoneNumber, repName) {
