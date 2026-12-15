@@ -417,20 +417,23 @@
 
     .specs-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 760px) {
       .specs-row {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .specs-row .spec-item.highlight {
+        grid-column: span 2;
       }
     }
 
     .spec-item {
       background: #fff;
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       text-align: center;
@@ -444,7 +447,7 @@
     }
 
     .spec-item strong {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--slate-dark);
       font-weight: 800;
     }
@@ -797,7 +800,7 @@
       <div class="hero-content">
         <span class="hero-tag">مواسير مياه شرب وصرف صحي uPVC</span>
         <h2>احسب سعر ووزن طلبيتك فوراً</h2>
-        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) وحدد العدد ليظهر لك الوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
+        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) وحدد العدد ليظهر لك سعر الكيلو والوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
       </div>
 
       <div class="hero-logo-card">
@@ -905,6 +908,10 @@
             <small>وزن الماسورة (6م)</small>
             <strong id="res-weight">0 كجم</strong>
           </div>
+          <div class="spec-item">
+            <small>سعر الكيلو</small>
+            <strong id="res-kg-price">0 ج.م</strong>
+          </div>
           <div class="spec-item highlight">
             <small>سعر الماسورة</small>
             <strong id="res-price">0 ج.م</strong>
@@ -970,6 +977,7 @@
               <th>الضغط / النوع</th>
               <th>السُمك (مم)</th>
               <th>وزن الماسورة (كجم)</th>
+              <th>سعر الكيلو</th>
               <th>سعر الماسورة</th>
               <th>إضافة</th>
             </tr>
@@ -1277,12 +1285,14 @@
       const pipe = getSelectedPipe();
       if (!pipe) return;
 
+      const kgPrice = getKgPriceForPressure(pipe.pressure);
       const unitPrice = calcPipePrice(pipe);
       const subtotal = unitPrice * currentQty;
 
       document.getElementById("res-inch").textContent = pipe.inch || "-";
       document.getElementById("res-thickness").textContent = pipe.thickness === "قلاوظ" || pipe.thickness === "قياسي" ? pipe.thickness : `${pipe.thickness} مم`;
       document.getElementById("res-weight").textContent = `${pipe.weight.toFixed(3)} كجم`;
+      document.getElementById("res-kg-price").textContent = `${kgPrice.toLocaleString("ar-EG")} ج.م`;
       document.getElementById("res-price").textContent = `${unitPrice.toLocaleString("ar-EG")} ج.م`;
       document.getElementById("res-subtotal").textContent = `${subtotal.toLocaleString("ar-EG")} ج.م`;
     }
@@ -1327,6 +1337,7 @@
         .sort((a, b) => (a.sortOrder - b.sortOrder) || ((pressureOrder[a.pressure] || 9) - (pressureOrder[b.pressure] || 9)));
 
       tbody.innerHTML = filtered.map(p => {
+        const kgPrice = getKgPriceForPressure(p.pressure);
         const price = calcPipePrice(p);
         const isHigh = p.pressure === "10 bar" || p.pressure === "16 bar" || p.pressure === "قلاوظ";
         return `
@@ -1336,6 +1347,7 @@
             <td><span class="pill ${isHigh ? "pill-high" : ""}">${p.pressure}</span></td>
             <td>${p.thickness}</td>
             <td>${p.weight.toFixed(3)}</td>
+            <td>${kgPrice.toLocaleString("ar-EG")} ج.م</td>
             <td><strong style="color:var(--teal-dark);">${price.toLocaleString("ar-EG")} ج.م</strong></td>
             <td>
               <button class="btn btn-teal" style="padding:5px 10px; font-size:12px;" onclick="quickAdd('${p.id}')">+ أضف</button>
