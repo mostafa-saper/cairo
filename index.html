@@ -106,7 +106,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -114,7 +114,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 11px;
       border: none;
       font-size: 13px;
@@ -267,6 +267,36 @@
     .custom-weight-card {
       border-right: 4px solid var(--teal);
       background: linear-gradient(135deg, #ffffff 0%, #f9fdfd 100%);
+    }
+
+    /* Catalog Banner Card */
+    .catalog-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eefafa 100%);
+      border: 1.5px solid var(--teal-border);
+      border-right: 5px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .catalog-info h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--slate-dark);
+      margin-bottom: 4px;
+    }
+
+    .catalog-info p {
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .catalog-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .section-header {
@@ -952,6 +982,7 @@
       </div>
 
       <div class="header-actions">
+        <a href="catalog.pdf" target="_blank" class="btn btn-outline">📖 الكتالوج</a>
         <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
         <button class="btn btn-teal" onclick="openCart()">
           🛒 المقايسة <span class="badge" id="cart-count">0</span>
@@ -1250,6 +1281,18 @@
           </thead>
           <tbody id="pipes-table-body"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- Factory PDF Catalog Section -->
+    <section class="card catalog-card">
+      <div class="catalog-info">
+        <h3>📖 كتالوج منتجات ومواصفات المصنع (PDF)</h3>
+        <p>تصفح أو حمّل الكتالوج الفني الكامل لشركة القاهرة لتصنيع المواسير البلاستيك uPVC والمعتمد للمشاريع.</p>
+      </div>
+      <div class="catalog-actions">
+        <a href="catalog.pdf" target="_blank" class="btn btn-primary">👁️ تصفح الكتالوج</a>
+        <a href="catalog.pdf" download="كتالوج_شركة_القاهرة_uPVC.pdf" class="btn btn-teal">📥 تحميل الكتالوج (PDF)</a>
       </div>
     </section>
 
@@ -1580,7 +1623,7 @@
       if (pressure === "4 bar" || pressure === "6 bar") {
         return priceLowBar;
       }
-      return priceHighBar; // 10 bar, 16 bar, قلاوظ
+      return priceHighBar;
     }
 
     function calcPipePrice(pipe) {
@@ -2194,7 +2237,6 @@
           }
         }, "image/png");
       } catch (securityErr) {
-        // Fallback if local file:// taints canvas when drawing external image
         const logoImg = document.getElementById("inv-logo-img");
         const origDisplay = logoImg ? logoImg.style.display : "";
         if (logoImg) logoImg.style.display = "none";
