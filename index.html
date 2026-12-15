@@ -259,6 +259,11 @@
       border-top: 4px solid var(--teal);
     }
 
+    .custom-weight-card {
+      border-right: 4px solid var(--teal);
+      background: linear-gradient(135deg, #ffffff 0%, #f9fdfd 100%);
+    }
+
     .section-header {
       display: flex;
       align-items: center;
@@ -422,12 +427,22 @@
       margin-bottom: 16px;
     }
 
+    .specs-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     @media (max-width: 760px) {
       .specs-row {
         grid-template-columns: repeat(2, 1fr);
       }
       .specs-row .spec-item.highlight {
         grid-column: span 2;
+      }
+      .specs-row-3 {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -800,7 +815,7 @@
       <div class="hero-content">
         <span class="hero-tag">مواسير مياه شرب وصرف صحي uPVC</span>
         <h2>احسب سعر ووزن طلبيتك فوراً</h2>
-        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) وحدد العدد ليظهر لك سعر الكيلو والوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
+        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) أو اطلب تصنيع وزن مخصوص حسب احتياج مشروعك ليظهر لك السعر النهائي مباشرة.</p>
       </div>
 
       <div class="hero-logo-card">
@@ -871,10 +886,10 @@
       </details>
     </section>
 
-    <!-- Smart Customer Calculator -->
+    <!-- Smart Customer Calculator (Standard Weights) -->
     <section class="card calculator-card">
       <div class="section-header">
-        <h3>🧮 حاسبة الاختيار الذكي للعميل</h3>
+        <h3>🧮 حاسبة الاختيار الذكي للعميل (الأوزان القياسية)</h3>
         <span class="pill">مواسير مياه شرب وصرف صحي uPVC</span>
       </div>
 
@@ -944,6 +959,94 @@
               الإجمالي: <span id="res-subtotal" style="color:var(--teal-dark); font-size:17px;">0 ج.م</span>
             </div>
             <button class="btn btn-teal" onclick="addSelectedToCart()">+ أضف للمقايسة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Weight Calculator (وزن مخصوص) -->
+    <section class="card custom-weight-card">
+      <div class="section-header">
+        <h3>⚖️ حاسبة وزن مخصوص (تصنيع خاص حسب الطلب)</h3>
+        <span class="pill">طول 6 متر • تسعير بالكيلو</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="step-box">
+          <label class="step-label" for="custom-diameter">
+            <span class="step-num">1</span> اختر القطر الخارجي
+          </label>
+          <select id="custom-diameter"></select>
+        </div>
+
+        <div class="step-box">
+          <label class="step-label" for="custom-price-tier">
+            <span class="step-num">2</span> فئة تسعير الكيلو
+          </label>
+          <select id="custom-price-tier" onchange="updateCustomWeightCalc()">
+            <option value="low" id="opt-tier-low">فئة (4 بار و 6 بار) — 54 ج.م/كجم</option>
+            <option value="high" id="opt-tier-high">فئة (10 بار و 16 بار) — 58 ج.م/كجم</option>
+          </select>
+        </div>
+
+        <div class="step-box">
+          <label class="step-label" for="custom-weight-input">
+            <span class="step-num">3</span> وزن الماسورة المطلوب (كجم)
+          </label>
+          <input
+            type="number"
+            id="custom-weight-input"
+            step="0.01"
+            min="0.1"
+            placeholder="مثال: 12.500"
+            oninput="updateCustomWeightCalc()"
+            onfocus="this.select()"
+          />
+        </div>
+      </div>
+
+      <div class="result-panel">
+        <div class="specs-row-3">
+          <div class="spec-item">
+            <small>سعر الكيلو المعتمد</small>
+            <strong id="custom-res-kg-price">54 ج.م</strong>
+          </div>
+          <div class="spec-item">
+            <small>وزن الماسورة (6م)</small>
+            <strong id="custom-res-weight">0.000 كجم</strong>
+          </div>
+          <div class="spec-item highlight">
+            <small>سعر الماسورة</small>
+            <strong id="custom-res-unit-price">0 ج.م</strong>
+          </div>
+        </div>
+
+        <div class="qty-action-row">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="custom-qty" style="font-weight:800; font-size:14px;">العدد المطلوب:</label>
+            <div class="qty-control">
+              <button class="qty-btn" type="button" onclick="changeCustomQty(-1)" title="إنقاص">−</button>
+              <input
+                type="number"
+                id="custom-qty"
+                class="qty-input"
+                value="1"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                oninput="onCustomQtyInput()"
+                onblur="normalizeCustomQtyInput()"
+                onfocus="this.select()"
+              />
+              <button class="qty-btn" type="button" onclick="changeCustomQty(1)" title="زيادة">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="font-size:14px; font-weight:800; color:var(--slate-dark);">
+              الإجمالي: <span id="custom-res-subtotal" style="color:var(--teal-dark); font-size:17px;">0 ج.م</span>
+            </div>
+            <button class="btn btn-teal" onclick="addCustomToCart()">+ أضف للمقايسة</button>
           </div>
         </div>
       </div>
@@ -1192,6 +1295,7 @@
     let priceLowBar = defaultPriceLowBar;
     let priceHighBar = defaultPriceHighBar;
     let currentQty = 1;
+    let customQty = 1;
     let cart = [];
 
     function loadState() {
@@ -1217,6 +1321,12 @@
       }
       document.getElementById("kg-price-low-input").value = priceLowBar;
       document.getElementById("kg-price-high-input").value = priceHighBar;
+      updateCustomTierLabels();
+    }
+
+    function updateCustomTierLabels() {
+      document.getElementById("opt-tier-low").textContent = `فئة (4 بار و 6 بار) — ${priceLowBar} ج.م/كجم`;
+      document.getElementById("opt-tier-high").textContent = `فئة (10 بار و 16 بار) — ${priceHighBar} ج.م/كجم`;
     }
 
     function getKgPriceForPressure(pressure) {
@@ -1241,6 +1351,7 @@
 
     function populateDiameters() {
       const select = document.getElementById("select-diameter");
+      const customSelect = document.getElementById("custom-diameter");
       const uniqueMap = new Map();
       pipesData.forEach(p => {
         if (!uniqueMap.has(p.diameter)) {
@@ -1252,7 +1363,9 @@
         .sort((a, b) => a[1] - b[1])
         .map(entry => entry[0]);
 
-      select.innerHTML = sortedDiameters.map(d => `<option value="${d}">${d}</option>`).join("");
+      const optionsHtml = sortedDiameters.map(d => `<option value="${d}">${d}</option>`).join("");
+      select.innerHTML = optionsHtml;
+      customSelect.innerHTML = optionsHtml;
       onDiameterChange();
     }
 
@@ -1306,11 +1419,7 @@
     function onQtyInput() {
       const inputEl = document.getElementById("calc-qty");
       const parsed = parseInt(inputEl.value, 10);
-      if (!isNaN(parsed) && parsed >= 1) {
-        currentQty = parsed;
-      } else {
-        currentQty = 1;
-      }
+      currentQty = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
       updateCalculatorDisplay();
     }
 
@@ -1320,6 +1429,78 @@
       currentQty = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
       inputEl.value = currentQty;
       updateCalculatorDisplay();
+    }
+
+    /* Custom Weight Calculator Functions */
+    function getCustomKgPrice() {
+      const tier = document.getElementById("custom-price-tier").value;
+      return tier === "high" ? priceHighBar : priceLowBar;
+    }
+
+    function updateCustomWeightCalc() {
+      const kgPrice = getCustomKgPrice();
+      const rawWeight = parseFloat(document.getElementById("custom-weight-input").value);
+      const weight = !isNaN(rawWeight) && rawWeight > 0 ? rawWeight : 0;
+      const unitPrice = weight > 0 ? Math.round(weight * kgPrice) : 0;
+      const subtotal = unitPrice * customQty;
+
+      document.getElementById("custom-res-kg-price").textContent = `${kgPrice.toLocaleString("ar-EG")} ج.م`;
+      document.getElementById("custom-res-weight").textContent = `${weight.toFixed(3)} كجم`;
+      document.getElementById("custom-res-unit-price").textContent = `${unitPrice.toLocaleString("ar-EG")} ج.م`;
+      document.getElementById("custom-res-subtotal").textContent = `${subtotal.toLocaleString("ar-EG")} ج.م`;
+    }
+
+    function changeCustomQty(delta) {
+      customQty = Math.max(1, customQty + delta);
+      document.getElementById("custom-qty").value = customQty;
+      updateCustomWeightCalc();
+    }
+
+    function onCustomQtyInput() {
+      const inputEl = document.getElementById("custom-qty");
+      const parsed = parseInt(inputEl.value, 10);
+      customQty = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
+      updateCustomWeightCalc();
+    }
+
+    function normalizeCustomQtyInput() {
+      const inputEl = document.getElementById("custom-qty");
+      const parsed = parseInt(inputEl.value, 10);
+      customQty = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
+      inputEl.value = customQty;
+      updateCustomWeightCalc();
+    }
+
+    function addCustomToCart() {
+      normalizeCustomQtyInput();
+      const diameter = document.getElementById("custom-diameter").value;
+      const weight = parseFloat(document.getElementById("custom-weight-input").value);
+      const tier = document.getElementById("custom-price-tier").value;
+
+      if (isNaN(weight) || weight <= 0) {
+        alert("يرجى إدخال وزن الماسورة بالكيلو أولاً (مثل: 12.500).");
+        document.getElementById("custom-weight-input").focus();
+        return;
+      }
+
+      const existing = cart.find(item => item.isCustom && item.diameter === diameter && item.weight === weight && item.tier === tier);
+      if (existing) {
+        existing.qty += customQty;
+      } else {
+        cart.push({
+          isCustom: true,
+          diameter,
+          weight,
+          tier,
+          qty: customQty
+        });
+      }
+
+      updateCartBadge();
+      showToast("تمت إضافة الوزن المخصوص إلى المقايسة بنجاح ✓");
+      customQty = 1;
+      document.getElementById("custom-qty").value = 1;
+      updateCustomWeightCalc();
     }
 
     function renderTable() {
@@ -1372,11 +1553,11 @@
     }
 
     function addToCart(id, qty) {
-      const existing = cart.find(item => item.id === id);
+      const existing = cart.find(item => !item.isCustom && item.id === id);
       if (existing) {
         existing.qty += qty;
       } else {
-        cart.push({ id, qty });
+        cart.push({ isCustom: false, id, qty });
       }
       updateCartBadge();
       showToast("تمت الإضافة إلى المقايسة بنجاح ✓");
@@ -1396,6 +1577,26 @@
       document.getElementById("cart-modal").classList.remove("open");
     }
 
+    function resolveCartItemDetails(item) {
+      if (item.isCustom) {
+        const kgPrice = item.tier === "high" ? priceHighBar : priceLowBar;
+        const unitPrice = Math.round(item.weight * kgPrice);
+        return {
+          title: `${item.diameter} (وزن مخصوص - ${item.weight.toFixed(3)} كجم)`,
+          unitPrice,
+          weight: item.weight
+        };
+      }
+      const pipe = pipesData.find(p => p.id === item.id);
+      if (!pipe) return null;
+      const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
+      return {
+        title: `${pipe.diameter}${specText}`,
+        unitPrice: calcPipePrice(pipe),
+        weight: pipe.weight
+      };
+    }
+
     function renderCart() {
       const container = document.getElementById("cart-items-container");
       const summary = document.getElementById("cart-summary");
@@ -1413,24 +1614,21 @@
       let totalPrice = 0;
 
       container.innerHTML = cart.map((item, idx) => {
-        const pipe = pipesData.find(p => p.id === item.id);
-        if (!pipe) return "";
-        const unitPrice = calcPipePrice(pipe);
-        const linePrice = unitPrice * item.qty;
-        const lineWeight = pipe.weight * item.qty;
+        const details = resolveCartItemDetails(item);
+        if (!details) return "";
+        const linePrice = details.unitPrice * item.qty;
+        const lineWeight = details.weight * item.qty;
 
         totalCount += item.qty;
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
-        const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
-
         return `
           <div class="cart-item">
             <div>
-              <strong style="font-size:14px; color:var(--slate-dark);">${pipe.diameter}${specText}</strong>
+              <strong style="font-size:14px; color:var(--slate-dark);">${details.title}</strong>
               <div style="font-size:12px; color:var(--text-muted);">
-                العدد: ${item.qty} × ${unitPrice.toLocaleString("ar-EG")} ج.م | الوزن: ${lineWeight.toFixed(2)} كجم
+                العدد: ${item.qty} × ${details.unitPrice.toLocaleString("ar-EG")} ج.م | الوزن: ${lineWeight.toFixed(2)} كجم
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
@@ -1476,18 +1674,16 @@
       let totalPrice = 0;
 
       cart.forEach((item, i) => {
-        const pipe = pipesData.find(p => p.id === item.id);
-        if (!pipe) return;
-        const unitPrice = calcPipePrice(pipe);
-        const linePrice = unitPrice * item.qty;
-        const lineWeight = pipe.weight * item.qty;
+        const details = resolveCartItemDetails(item);
+        if (!details) return;
+        const linePrice = details.unitPrice * item.qty;
+        const lineWeight = details.weight * item.qty;
 
         totalCount += item.qty;
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
-        const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
-        lines.push(`${i + 1}. قطر ${pipe.diameter}${specText} — العدد: ${item.qty} — سعر الماسورة: ${unitPrice.toLocaleString("ar-EG")} ج.م — الإجمالي: ${linePrice.toLocaleString("ar-EG")} ج.م`);
+        lines.push(`${i + 1}. قطر ${details.title} — العدد: ${item.qty} — سعر الماسورة: ${details.unitPrice.toLocaleString("ar-EG")} ج.م — الإجمالي: ${linePrice.toLocaleString("ar-EG")} ج.م`);
       });
 
       lines.push("----------------------------------");
@@ -1533,7 +1729,9 @@
       localStorage.setItem(STORAGE_KEY_PRICE_LOW, priceLowBar.toString());
       localStorage.setItem(STORAGE_KEY_PRICE_HIGH, priceHighBar.toString());
 
+      updateCustomTierLabels();
       updateCalculatorDisplay();
+      updateCustomWeightCalc();
       renderTable();
       showToast(`تم التحديث: (4 و6 بار = ${priceLowBar} ج) | (10 و16 بار والقلاوظ = ${priceHighBar} ج) ✓`);
     }
@@ -1589,7 +1787,9 @@
       document.getElementById("kg-price-low-input").value = priceLowBar;
       document.getElementById("kg-price-high-input").value = priceHighBar;
 
+      updateCustomTierLabels();
       populateDiameters();
+      updateCustomWeightCalc();
       renderTable();
       showToast("تمت استعادة البيانات والأسعار الافتراضية ✓");
     }
@@ -1597,6 +1797,7 @@
     // Initialize
     loadState();
     populateDiameters();
+    updateCustomWeightCalc();
     renderTable();
   </script>
 </body>
