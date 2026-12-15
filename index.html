@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root {
       --teal: #00b5b8;
@@ -794,7 +793,7 @@
       direction: ltr;
     }
 
-    /* Visual Invoice Receipt Card (Captured as Image) */
+    /* Visual Invoice Receipt Preview */
     .invoice-capture-wrapper {
       background: #e2e8f0;
       padding: 12px;
@@ -943,7 +942,7 @@
     <div class="container header-inner">
       <div class="brand">
         <div class="logo-wrap" title="CAIRO FOR PLASTIC PIPES UPVC">
-          <img src="LOGO.JPG" alt="CAIRO FOR PLASTIC PIPES UPVC" class="header-logo-img" />
+          <img src="LOGO.JPG" alt="CAIRO FOR PLASTIC PIPES UPVC" class="header-logo-img" onerror="this.parentElement.style.display='none'" />
         </div>
 
         <div class="brand-title">
@@ -971,7 +970,7 @@
       </div>
 
       <div class="hero-logo-card">
-        <img src="LOGO.JPG" alt="CAIRO FOR PLASTIC PIPES UPVC" class="hero-logo-img" />
+        <img src="LOGO.JPG" alt="CAIRO FOR PLASTIC PIPES UPVC" class="hero-logo-img" onerror="this.parentElement.style.display='none'" />
       </div>
     </div>
   </section>
@@ -1380,7 +1379,7 @@
         <div class="invoice-paper" id="invoice-paper-area">
           <div class="inv-header">
             <div style="display:flex; align-items:center; gap:10px;">
-              <img src="LOGO.JPG" alt="Logo" style="height:46px; width:auto; border-radius:8px;" onerror="this.style.display='none'" />
+              <img src="LOGO.JPG" alt="Logo" id="inv-logo-img" style="height:46px; width:auto; border-radius:8px;" onerror="this.style.display='none'" />
               <div class="inv-company">
                 <h4>شركة القاهرة لتصنيع المواسير البلاستيك uPVC</h4>
                 <p>مواسير مياه شرب وصرف صحي • تسعير مباشر من المصنع</p>
@@ -1543,6 +1542,8 @@
     let currentQty = 1;
     let customQty = 1;
     let cart = [];
+    let currentInvoiceDate = "";
+    let currentInvoiceRef = "";
 
     function loadState() {
       try {
@@ -1923,13 +1924,16 @@
       renderCart();
     }
 
-    /* Visual Invoice Image Functions */
+    /* Offline Local Invoice Image Generator (No External Scripts Needed) */
     function openInvoicePreview() {
       if (cart.length === 0) return;
 
       const now = new Date();
-      document.getElementById("inv-date").textContent = `التاريخ: ${now.toLocaleDateString("ar-EG")}`;
-      document.getElementById("inv-ref").textContent = `رقم البيان: #${Math.floor(1000 + Math.random() * 9000)}`;
+      currentInvoiceDate = now.toLocaleDateString("ar-EG");
+      currentInvoiceRef = `#${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById("inv-date").textContent = `التاريخ: ${currentInvoiceDate}`;
+      document.getElementById("inv-ref").textContent = `رقم البيان: ${currentInvoiceRef}`;
 
       const tbody = document.getElementById("inv-table-body");
       let totalCount = 0;
@@ -1976,25 +1980,210 @@
       document.getElementById("invoice-modal").classList.remove("open");
     }
 
-    async function shareOrDownloadInvoiceImage() {
-      const target = document.getElementById("invoice-paper-area");
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function buildOfflineInvoiceCanvas() {
+      const items = cart.map(resolveCartItemDetails).filter(Boolean);
+      const rowHeights = items.map((d, idx) => (cart[idx].notes ? 62 : 44));
+      const tableHeight = 42 + rowHeights.reduce((a, b) => a + b, 0);
+
+      const width = 920;
+      const height = Math.max(430, 260 + tableHeight);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      // Top Teal Bar
+      ctx.fillStyle = "#00b5b8";
+      ctx.fillRect(0, 0, width, 12);
+
+      // Header Info (Right Side)
+      ctx.direction = "rtl";
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#2c3539";
+      ctx.font = "bold 24px Tahoma, Arial, sans-serif";
+      ctx.fillText("شركة القاهرة لتصنيع المواسير البلاستيك uPVC", width - 32, 54);
+
+      ctx.fillStyle = "#008f92";
+      ctx.font = "bold 14px Tahoma, Arial, sans-serif";
+      ctx.fillText("مواسير مياه شرب وصرف صحي • تسعير مباشر من المصنع", width - 32, 80);
+
+      // Header Meta (Left Side)
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#008f92";
+      ctx.font = "bold 18px Tahoma, Arial, sans-serif";
+      ctx.fillText("بيان مقايسة أسعار", 32, 52);
+
+      ctx.fillStyle = "#546067";
+      ctx.font = "13px Tahoma, Arial, sans-serif";
+      ctx.fillText(`التاريخ: ${currentInvoiceDate}`, 32, 74);
+      ctx.fillText(`رقم البيان: ${currentInvoiceRef}`, 32, 94);
+
+      // Divider
+      ctx.strokeStyle = "#99e3e4";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(32, 112);
+      ctx.lineTo(width - 32, 112);
+      ctx.stroke();
+
+      // Table Header
+      const tableX = 32;
+      const tableW = width - 64;
+      let curY = 128;
+
+      ctx.fillStyle = "#2c3539";
+      drawRoundRect(ctx, tableX, curY, tableW, 38, 8);
+      ctx.fill();
+
+      // Columns (RTL from right to left)
+      const cols = [
+        { label: "م", x: width - 52, align: "center" },
+        { label: "البيان والمقاس", x: width - 95, align: "right" },
+        { label: "العدد", x: 375, align: "center" },
+        { label: "وزن الوحدة", x: 270, align: "center" },
+        { label: "سعر الوحدة", x: 170, align: "center" },
+        { label: "الإجمالي", x: 75, align: "center" }
+      ];
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+      cols.forEach(c => {
+        ctx.textAlign = c.align;
+        ctx.fillText(c.label, c.x, curY + 24);
+      });
+
+      curY += 42;
+
+      let totalCount = 0;
+      let totalWeight = 0;
+      let totalPrice = 0;
+
+      items.forEach((details, i) => {
+        const qty = cart[i].qty;
+        const linePrice = details.unitPrice * qty;
+        const lineWeight = details.weight * qty;
+        const rh = rowHeights[i];
+
+        totalCount += qty;
+        totalWeight += lineWeight;
+        totalPrice += linePrice;
+
+        if (i % 2 === 1) {
+          ctx.fillStyle = "#f8fbfc";
+          ctx.fillRect(tableX, curY, tableW, rh);
+        }
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+
+        ctx.textAlign = "center";
+        ctx.fillText(`${i + 1}`, width - 52, curY + 26);
+
+        ctx.textAlign = "right";
+        ctx.fillText(details.title, width - 95, curY + 24);
+
+        if (details.notes) {
+          ctx.fillStyle = "#008f92";
+          ctx.font = "bold 12px Tahoma, Arial, sans-serif";
+          ctx.fillText(`مواصفات: ${details.notes}`, width - 95, curY + 46);
+        }
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 13px Tahoma, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`${qty}`, 375, curY + 26);
+        ctx.fillText(`${details.weight.toFixed(3)} كجم`, 270, curY + 26);
+        ctx.fillText(`${details.unitPrice.toLocaleString("ar-EG")} ج.م`, 170, curY + 26);
+
+        ctx.fillStyle = "#008f92";
+        ctx.fillText(`${linePrice.toLocaleString("ar-EG")} ج.م`, 75, curY + 26);
+
+        // Row bottom line
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tableX, curY + rh);
+        ctx.lineTo(tableX + tableW, curY + rh);
+        ctx.stroke();
+
+        curY += rh;
+      });
+
+      // Totals Box
+      curY += 16;
+      ctx.fillStyle = "#e6f8f8";
+      ctx.strokeStyle = "#00b5b8";
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, tableX, curY, tableW, 66, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#546067";
+      ctx.font = "12px Tahoma, Arial, sans-serif";
+      ctx.fillText("إجمالي المواسير", width - 56, curY + 24);
+      ctx.fillStyle = "#2c3539";
+      ctx.font = "bold 16px Tahoma, Arial, sans-serif";
+      ctx.fillText(`${totalCount} ماسورة`, width - 56, curY + 48);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#546067";
+      ctx.font = "12px Tahoma, Arial, sans-serif";
+      ctx.fillText("إجمالي الوزن", width / 2, curY + 24);
+      ctx.fillStyle = "#2c3539";
+      ctx.font = "bold 16px Tahoma, Arial, sans-serif";
+      ctx.fillText(`${totalWeight.toFixed(2)} كجم (${(totalWeight / 1000).toFixed(3)} طن)`, width / 2, curY + 48);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#546067";
+      ctx.font = "12px Tahoma, Arial, sans-serif";
+      ctx.fillText("الإجمالي النهائي", 56, curY + 24);
+      ctx.fillStyle = "#008f92";
+      ctx.font = "bold 20px Tahoma, Arial, sans-serif";
+      ctx.fillText(`${totalPrice.toLocaleString("ar-EG")} ج.م`, 56, curY + 48);
+
+      // Footer
+      curY += 86;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "12px Tahoma, Arial, sans-serif";
+      ctx.fillText("المبيعات: مصطفى محمد (01026657897) • أحمد سكر (01000045776) • طارق عوض (01020508446) • محمود سكر (01050095209)", width / 2, curY);
+
+      return canvas;
+    }
+
+    function shareOrDownloadInvoiceImage() {
+      if (cart.length === 0) return;
       const btn = document.getElementById("btn-share-invoice");
       const originalText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "⏳ جاري تجهيز صورة الفاتورة...";
+      btn.textContent = "⏳ جاري تجهيز الصورة...";
 
       try {
-        const canvas = await html2canvas(target, {
-          scale: 2,
-          backgroundColor: "#ffffff",
-          useCORS: true
-        });
-
+        const canvas = buildOfflineInvoiceCanvas();
         canvas.toBlob(async (blob) => {
           const fileName = `مقايسة_شركة_القاهرة_${Date.now()}.png`;
           const file = new File([blob], fileName, { type: "image/png" });
 
-          // Use native mobile share if supported (allows sending directly to WhatsApp)
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
               await navigator.share({
@@ -2016,7 +2205,7 @@
           btn.textContent = originalText;
         }, "image/png");
       } catch (err) {
-        alert("حدث خطأ أثناء تجهيز الصورة. يرجى المحاولة مرة أخرى.");
+        alert("حدث خطأ أثناء تجهيز الصورة.");
         btn.disabled = false;
         btn.textContent = originalText;
       }
@@ -2031,7 +2220,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("تم تحميل صورة الفاتورة بنجاح — يمكنك إرفاقها في واتساب الآن ✓");
+      showToast("تم حفظ صورة الفاتورة على جهازك بنجاح ✓");
     }
 
     function sendWhatsAppQuote(phoneNumber, repName) {
