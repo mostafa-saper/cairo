@@ -31,6 +31,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -269,7 +273,7 @@
       background: linear-gradient(135deg, #ffffff 0%, #f9fdfd 100%);
     }
 
-    /* Catalog Banner Card */
+    /* Catalog & Portfolio Cards */
     .catalog-card {
       background: linear-gradient(135deg, #ffffff 0%, #eefafa 100%);
       border: 1.5px solid var(--teal-border);
@@ -297,6 +301,48 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* Portfolio PDF Viewer Card */
+    .portfolio-card {
+      border-right: 5px solid var(--slate-dark);
+      background: linear-gradient(135deg, #ffffff 0%, #f8fbfc 100%);
+    }
+
+    .portfolio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pdf-embed-box {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #e2e8f0;
+      display: none;
+      margin-top: 12px;
+    }
+
+    .pdf-embed-box.active {
+      display: block;
+    }
+
+    .pdf-embed-box iframe {
+      width: 100%;
+      height: 540px;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 680px) {
+      .pdf-embed-box iframe {
+        height: 400px;
+      }
     }
 
     .section-header {
@@ -983,6 +1029,7 @@
 
       <div class="header-actions">
         <a href="catalog.pdf" target="_blank" class="btn btn-outline">📖 الكتالوج</a>
+        <a href="#portfolio-section" class="btn btn-outline">📂 سابقة الأعمال</a>
         <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
         <button class="btn btn-teal" onclick="openCart()">
           🛒 المقايسة <span class="badge" id="cart-count">0</span>
@@ -1293,6 +1340,26 @@
       <div class="catalog-actions">
         <a href="catalog.pdf" target="_blank" class="btn btn-primary">👁️ تصفح الكتالوج</a>
         <a href="catalog.pdf" download="كتالوج_شركة_القاهرة_uPVC.pdf" class="btn btn-teal">📥 تحميل الكتالوج (PDF)</a>
+      </div>
+    </section>
+
+    <!-- Factory Portfolio & Invoices PDF Section (سابقة الأعمال) -->
+    <section class="card portfolio-card" id="portfolio-section">
+      <div class="portfolio-top">
+        <div class="catalog-info">
+          <h3>📂 سابقة أعمال المصنع وتوريدات العملاء (PDF)</h3>
+          <p>اطّلع على سجل التوريدات وفواتير الطلبيات المنفذة لشركات المقاولات وتجار الأدوات الصحية.</p>
+        </div>
+        <div class="catalog-actions">
+          <button type="button" class="btn btn-outline" id="btn-toggle-portfolio" onclick="togglePortfolioPreview()">👁️ معاينة هنا في الصفحة</button>
+          <a href="portfolio.pdf" target="_blank" class="btn btn-primary">📄 فتح في نافذة جديدة</a>
+          <a href="portfolio.pdf" download="سابقة_اعمال_شركة_القاهرة_uPVC.pdf" class="btn btn-teal">📥 تحميل الملف (PDF)</a>
+        </div>
+      </div>
+
+      <!-- Embedded PDF Reader (Opens on button click) -->
+      <div class="pdf-embed-box" id="portfolio-embed-box">
+        <iframe src="portfolio.pdf" title="سابقة أعمال شركة القاهرة لتصنيع المواسير البلاستيك uPVC"></iframe>
       </div>
     </section>
 
@@ -1637,6 +1704,13 @@
       el.style.display = "block";
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function togglePortfolioPreview() {
+      const box = document.getElementById("portfolio-embed-box");
+      const btn = document.getElementById("btn-toggle-portfolio");
+      const isOpen = box.classList.toggle("active");
+      btn.textContent = isOpen ? "🔼 إخفاء المعاينة" : "👁️ معاينة هنا في الصفحة";
     }
 
     function populateDiameters() {
