@@ -411,6 +411,16 @@
       border-color: var(--teal);
     }
 
+    .notes-input {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .notes-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
     /* Result Box */
     .result-panel {
       margin-top: 18px;
@@ -682,6 +692,18 @@
       gap: 10px;
     }
 
+    .cart-note-tag {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
     .cart-summary {
       background: #f8fbfc;
       border: 1px solid var(--border);
@@ -815,7 +837,7 @@
       <div class="hero-content">
         <span class="hero-tag">مواسير مياه شرب وصرف صحي uPVC</span>
         <h2>احسب سعر ووزن طلبيتك فوراً</h2>
-        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) أو اطلب تصنيع وزن مخصوص حسب احتياج مشروعك ليظهر لك السعر النهائي مباشرة.</p>
+        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) أو اطلب تصنيع وزن مخصوص بمواصفات خاصة ليظهر لك السعر النهائي مباشرة.</p>
       </div>
 
       <div class="hero-logo-card">
@@ -1003,6 +1025,18 @@
             onfocus="this.select()"
           />
         </div>
+      </div>
+
+      <div class="step-box" style="margin-top: 14px;">
+        <label class="step-label" for="custom-notes-input">
+          <span class="step-num">4</span> تفاصيل ومواصفات خاصة (اختياري)
+        </label>
+        <input
+          type="text"
+          id="custom-notes-input"
+          class="notes-input"
+          placeholder="مثال: لون أزرق — طباعة كتابة معينة على الماسورة — طول خاص..."
+        />
       </div>
 
       <div class="result-panel">
@@ -1476,6 +1510,7 @@
       const diameter = document.getElementById("custom-diameter").value;
       const weight = parseFloat(document.getElementById("custom-weight-input").value);
       const tier = document.getElementById("custom-price-tier").value;
+      const notes = document.getElementById("custom-notes-input").value.trim();
 
       if (isNaN(weight) || weight <= 0) {
         alert("يرجى إدخال وزن الماسورة بالكيلو أولاً (مثل: 12.500).");
@@ -1483,7 +1518,14 @@
         return;
       }
 
-      const existing = cart.find(item => item.isCustom && item.diameter === diameter && item.weight === weight && item.tier === tier);
+      const existing = cart.find(item =>
+        item.isCustom &&
+        item.diameter === diameter &&
+        item.weight === weight &&
+        item.tier === tier &&
+        (item.notes || "") === notes
+      );
+
       if (existing) {
         existing.qty += customQty;
       } else {
@@ -1492,6 +1534,7 @@
           diameter,
           weight,
           tier,
+          notes,
           qty: customQty
         });
       }
@@ -1500,6 +1543,7 @@
       showToast("تمت إضافة الوزن المخصوص إلى المقايسة بنجاح ✓");
       customQty = 1;
       document.getElementById("custom-qty").value = 1;
+      document.getElementById("custom-notes-input").value = "";
       updateCustomWeightCalc();
     }
 
@@ -1583,6 +1627,7 @@
         const unitPrice = Math.round(item.weight * kgPrice);
         return {
           title: `${item.diameter} (وزن مخصوص - ${item.weight.toFixed(3)} كجم)`,
+          notes: item.notes || "",
           unitPrice,
           weight: item.weight
         };
@@ -1592,6 +1637,7 @@
       const specText = pipe.pressure === "قلاوظ" ? "" : ` (${pipe.pressure})`;
       return {
         title: `${pipe.diameter}${specText}`,
+        notes: "",
         unitPrice: calcPipePrice(pipe),
         weight: pipe.weight
       };
@@ -1623,11 +1669,16 @@
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
+        const noteBadge = details.notes
+          ? `<div><span class="cart-note-tag">📝 ${details.notes}</span></div>`
+          : "";
+
         return `
           <div class="cart-item">
             <div>
               <strong style="font-size:14px; color:var(--slate-dark);">${details.title}</strong>
-              <div style="font-size:12px; color:var(--text-muted);">
+              ${noteBadge}
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
                 العدد: ${item.qty} × ${details.unitPrice.toLocaleString("ar-EG")} ج.م | الوزن: ${lineWeight.toFixed(2)} كجم
               </div>
             </div>
@@ -1683,7 +1734,8 @@
         totalWeight += lineWeight;
         totalPrice += linePrice;
 
-        lines.push(`${i + 1}. قطر ${details.title} — العدد: ${item.qty} — سعر الماسورة: ${details.unitPrice.toLocaleString("ar-EG")} ج.م — الإجمالي: ${linePrice.toLocaleString("ar-EG")} ج.م`);
+        const noteText = details.notes ? ` [مواصفات خاصة: ${details.notes}]` : "";
+        lines.push(`${i + 1}. قطر ${details.title}${noteText} — العدد: ${item.qty} — سعر الماسورة: ${details.unitPrice.toLocaleString("ar-EG")} ج.م — الإجمالي: ${linePrice.toLocaleString("ar-EG")} ج.م`);
       });
 
       lines.push("----------------------------------");
