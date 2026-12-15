@@ -473,11 +473,15 @@
     .qty-control {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       background: #fff;
-      padding: 6px 10px;
+      padding: 5px 8px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
+    }
+
+    .qty-control:focus-within {
+      border-color: var(--teal);
     }
 
     .qty-btn {
@@ -490,17 +494,30 @@
       font-size: 18px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .qty-btn:hover {
       background: var(--teal);
     }
 
-    .qty-val {
-      min-width: 40px;
+    .qty-input {
+      width: 68px;
+      padding: 4px 6px;
+      border: none;
+      border-radius: 6px;
+      background: #f8fbfc;
       text-align: center;
       font-size: 17px;
       font-weight: 800;
+      color: var(--slate-dark);
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
 
     /* Table */
@@ -779,8 +796,8 @@
     <div class="container hero-grid">
       <div class="hero-content">
         <span class="hero-tag">مواسير مياه شرب وصرف صحي uPVC</span>
-        <h2>احسب سعر ووزن طلبيتك فوراً بدون أي كتابة</h2>
-        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) ليظهر لك الوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
+        <h2>احسب سعر ووزن طلبيتك فوراً</h2>
+        <p>اختر القطر الخارجي ثم اختر الضغط المطلوب (من 4 بار إلى 16 بار) وحدد العدد ليظهر لك الوزن القياسي للماسورة (طول 6 متر) والسعر النهائي مباشرة.</p>
       </div>
 
       <div class="hero-logo-card">
@@ -851,7 +868,7 @@
       </details>
     </section>
 
-    <!-- Smart Customer Calculator (Zero Typing) -->
+    <!-- Smart Customer Calculator -->
     <section class="card calculator-card">
       <div class="section-header">
         <h3>🧮 حاسبة الاختيار الذكي للعميل</h3>
@@ -896,11 +913,22 @@
 
         <div class="qty-action-row">
           <div style="display:flex; align-items:center; gap:10px;">
-            <span style="font-weight:800; font-size:14px;">العدد المطلوب:</span>
+            <label for="calc-qty" style="font-weight:800; font-size:14px;">العدد المطلوب:</label>
             <div class="qty-control">
-              <button class="qty-btn" type="button" onclick="changeQty(-1)">-</button>
-              <span class="qty-val" id="calc-qty">1</span>
-              <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+              <button class="qty-btn" type="button" onclick="changeQty(-1)" title="إنقاص">−</button>
+              <input
+                type="number"
+                id="calc-qty"
+                class="qty-input"
+                value="1"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                oninput="onQtyInput()"
+                onblur="normalizeQtyInput()"
+                onfocus="this.select()"
+              />
+              <button class="qty-btn" type="button" onclick="changeQty(1)" title="زيادة">+</button>
             </div>
           </div>
 
@@ -1261,7 +1289,26 @@
 
     function changeQty(delta) {
       currentQty = Math.max(1, currentQty + delta);
-      document.getElementById("calc-qty").textContent = currentQty;
+      document.getElementById("calc-qty").value = currentQty;
+      updateCalculatorDisplay();
+    }
+
+    function onQtyInput() {
+      const inputEl = document.getElementById("calc-qty");
+      const parsed = parseInt(inputEl.value, 10);
+      if (!isNaN(parsed) && parsed >= 1) {
+        currentQty = parsed;
+      } else {
+        currentQty = 1;
+      }
+      updateCalculatorDisplay();
+    }
+
+    function normalizeQtyInput() {
+      const inputEl = document.getElementById("calc-qty");
+      const parsed = parseInt(inputEl.value, 10);
+      currentQty = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
+      inputEl.value = currentQty;
       updateCalculatorDisplay();
     }
 
@@ -1299,11 +1346,12 @@
     }
 
     function addSelectedToCart() {
+      normalizeQtyInput();
       const pipe = getSelectedPipe();
       if (!pipe) return;
       addToCart(pipe.id, currentQty);
       currentQty = 1;
-      document.getElementById("calc-qty").textContent = 1;
+      document.getElementById("calc-qty").value = 1;
       updateCalculatorDisplay();
     }
 
