@@ -1924,7 +1924,7 @@
       renderCart();
     }
 
-    /* Offline Local Invoice Image Generator (No External Scripts Needed) */
+    /* Offline Local Invoice Image Generator */
     function openInvoicePreview() {
       if (cart.length === 0) return;
 
@@ -2015,16 +2015,29 @@
       ctx.fillStyle = "#00b5b8";
       ctx.fillRect(0, 0, width, 12);
 
+      // Draw Logo Image if available and loaded
+      const logoImg = document.getElementById("inv-logo-img") || document.querySelector(".header-logo-img");
+      let textRightX = width - 32;
+
+      if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+        const logoH = 56;
+        const logoW = (logoImg.naturalWidth / logoImg.naturalHeight) * logoH;
+        const logoX = width - 32 - logoW;
+        const logoY = 30;
+        ctx.drawImage(logoImg, logoX, logoY, logoW, logoH);
+        textRightX = logoX - 16;
+      }
+
       // Header Info (Right Side)
       ctx.direction = "rtl";
       ctx.textAlign = "right";
       ctx.fillStyle = "#2c3539";
-      ctx.font = "bold 24px Tahoma, Arial, sans-serif";
-      ctx.fillText("شركة القاهرة لتصنيع المواسير البلاستيك uPVC", width - 32, 54);
+      ctx.font = "bold 23px Tahoma, Arial, sans-serif";
+      ctx.fillText("شركة القاهرة لتصنيع المواسير البلاستيك uPVC", textRightX, 54);
 
       ctx.fillStyle = "#008f92";
       ctx.font = "bold 14px Tahoma, Arial, sans-serif";
-      ctx.fillText("مواسير مياه شرب وصرف صحي • تسعير مباشر من المصنع", width - 32, 80);
+      ctx.fillText("مواسير مياه شرب وصرف صحي • تسعير مباشر من المصنع", textRightX, 80);
 
       // Header Meta (Left Side)
       ctx.textAlign = "left";
@@ -2171,6 +2184,26 @@
       return canvas;
     }
 
+    function exportCanvasToBlob(canvas, callback) {
+      try {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            callback(blob);
+          } else {
+            throw new Error("Empty blob");
+          }
+        }, "image/png");
+      } catch (securityErr) {
+        // Fallback if local file:// taints canvas when drawing external image
+        const logoImg = document.getElementById("inv-logo-img");
+        const origDisplay = logoImg ? logoImg.style.display : "";
+        if (logoImg) logoImg.style.display = "none";
+        const cleanCanvas = buildOfflineInvoiceCanvas();
+        if (logoImg) logoImg.style.display = origDisplay;
+        cleanCanvas.toBlob(callback, "image/png");
+      }
+    }
+
     function shareOrDownloadInvoiceImage() {
       if (cart.length === 0) return;
       const btn = document.getElementById("btn-share-invoice");
@@ -2180,7 +2213,7 @@
 
       try {
         const canvas = buildOfflineInvoiceCanvas();
-        canvas.toBlob(async (blob) => {
+        exportCanvasToBlob(canvas, async (blob) => {
           const fileName = `مقايسة_شركة_القاهرة_${Date.now()}.png`;
           const file = new File([blob], fileName, { type: "image/png" });
 
@@ -2203,7 +2236,7 @@
 
           btn.disabled = false;
           btn.textContent = originalText;
-        }, "image/png");
+        });
       } catch (err) {
         alert("حدث خطأ أثناء تجهيز الصورة.");
         btn.disabled = false;
