@@ -113,6 +113,77 @@
       flex-wrap: wrap;
     }
 
+    /* Header Dropdown Menu */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-arrow {
+      font-size: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1.5px solid var(--teal-border);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      padding: 6px;
+      z-index: 150;
+      flex-direction: column;
+      gap: 4px;
+      animation: dropdownFade 0.16s ease-out;
+    }
+
+    @keyframes dropdownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--slate-dark);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown-item:hover {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -1087,9 +1158,18 @@
       </div>
 
       <div class="header-actions">
-        <a href="catalog.pdf" target="_blank" class="btn btn-outline">📖 الكتالوج</a>
-        <a href="#portfolio-section" class="btn btn-outline">📂 سابقة الأعمال</a>
-        <a href="#contact-section" class="btn btn-outline">📞 تواصل معنا</a>
+        <!-- Unified Dropdown Menu -->
+        <div class="dropdown" id="nav-dropdown">
+          <button type="button" class="btn btn-outline dropdown-toggle" onclick="toggleNavDropdown(event)">
+            ☰ القائمة <span class="dropdown-arrow">▼</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="catalog.pdf" target="_blank" class="dropdown-item" onclick="closeNavDropdown()">📖 الكتالوج</a>
+            <a href="#portfolio-section" class="dropdown-item" onclick="closeNavDropdown()">📂 سابقة الأعمال</a>
+            <a href="#contact-section" class="dropdown-item" onclick="closeNavDropdown()">📞 تواصل معنا والموقع</a>
+          </div>
+        </div>
+
         <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
         <button class="btn btn-teal" onclick="openCart()">
           🛒 المقايسة <span class="badge" id="cart-count">0</span>
@@ -1741,6 +1821,23 @@
     let cart = [];
     let currentInvoiceDate = "";
     let currentInvoiceRef = "";
+
+    /* Header Dropdown Functions */
+    function toggleNavDropdown(event) {
+      event.stopPropagation();
+      document.getElementById("nav-dropdown").classList.toggle("open");
+    }
+
+    function closeNavDropdown() {
+      document.getElementById("nav-dropdown").classList.remove("open");
+    }
+
+    document.addEventListener("click", function (event) {
+      const dropdown = document.getElementById("nav-dropdown");
+      if (dropdown && !dropdown.contains(event.target)) {
+        dropdown.classList.remove("open");
+      }
+    });
 
     function loadState() {
       try {
