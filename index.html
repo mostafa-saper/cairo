@@ -181,6 +181,15 @@
       transition: background 0.15s, color 0.15s;
     }
 
+    button.dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+    }
+
     .dropdown-item:hover,
     .dropdown-item:active {
       background: var(--teal-light);
@@ -1170,10 +1179,11 @@
             <a href="catalog.pdf" target="_blank" class="dropdown-item" onclick="closeNavDropdown()">📖 الكتالوج</a>
             <a href="#portfolio-section" class="dropdown-item" onclick="closeNavDropdown()">📂 سابقة الأعمال</a>
             <a href="#contact-section" class="dropdown-item" onclick="closeNavDropdown()">📞 تواصل معنا والموقع</a>
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 4px 0;">
+            <button type="button" class="dropdown-item" onclick="closeNavDropdown(); toggleAdminAuth();">⚙️ الإدارة</button>
           </div>
         </div>
 
-        <button class="btn btn-outline" onclick="toggleAdminAuth()">⚙️ الإدارة</button>
         <button class="btn btn-teal" onclick="openCart()">
           🛒 المقايسة <span class="badge" id="cart-count">0</span>
         </button>
