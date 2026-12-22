@@ -1454,7 +1454,7 @@
       </div>
 
       <div class="filter-bar">
-        <input type="text" id="search-input" placeholder="ابحث بالقطر (مثل: 110 أو 160 أو قلاوظ)..." oninput="renderTable()" />
+        <input type="text" id="search-input" placeholder="ابحث بالقطر (مثل: 32 أو 40 أو 110 أو قلاوظ)..." oninput="renderTable()" />
         <select id="filter-pressure" onchange="renderTable()">
           <option value="all">كل الضغوط والأنواع</option>
           <option value="4 bar">ضغط 4 bar</option>
@@ -1741,15 +1741,24 @@
   </footer>
 
   <script>
-    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v4";
-    const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v4";   // 4 bar & 6 bar
-    const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v4"; // 10 bar, 16 bar & قلاوظ
+    const STORAGE_KEY_PIPES = "cairoPlast_pipes_v5";
+    const STORAGE_KEY_PRICE_LOW = "cairoPlast_kgPriceLow_v5";   // 4 bar & 6 bar
+    const STORAGE_KEY_PRICE_HIGH = "cairoPlast_kgPriceHigh_v5"; // 10 bar, 16 bar & قلاوظ
     const ADMIN_PIN = "Mostafa123#";
 
     const defaultPriceLowBar = 54;  // 4 bar & 6 bar
     const defaultPriceHighBar = 58; // 10 bar, 16 bar & قلاوظ
 
     const defaultPipesData = [
+      // 32 مم
+      { id: "32-10", diameter: "32 مم", sortOrder: 32, inch: "-", pressure: "10 bar", thickness: "1.8", weight: 1.584 },
+      { id: "32-16", diameter: "32 مم", sortOrder: 32, inch: "-", pressure: "16 bar", thickness: "2.4", weight: 2.052 },
+
+      // 40 مم
+      { id: "40-6", diameter: "40 مم", sortOrder: 40, inch: "-", pressure: "6 bar", thickness: "1.8", weight: 2.004 },
+      { id: "40-10", diameter: "40 مم", sortOrder: 40, inch: "-", pressure: "10 bar", thickness: "1.9", weight: 2.100 },
+      { id: "40-16", diameter: "40 مم", sortOrder: 40, inch: "-", pressure: "16 bar", thickness: "3", weight: 3.150 },
+
       // 50 مم
       { id: "50-6", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "6 bar", thickness: "1.8", weight: 2.532 },
       { id: "50-10", diameter: "50 مم", sortOrder: 50, inch: "-", pressure: "10 bar", thickness: "2.4", weight: 3.312 },
@@ -1761,7 +1770,7 @@
       { id: "63-16", diameter: "63 مم", sortOrder: 63, inch: "2 بوصة", pressure: "16 bar", thickness: "4.7", weight: 7.740 },
 
       // 75 مم
-      { id: "75-4", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "4 bar", thickness: "قياسي", weight: 3.852 },
+      { id: "75-4", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "4 bar", thickness: "1.8", weight: 3.852 },
       { id: "75-6", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "6 bar", thickness: "2.2", weight: 4.692 },
       { id: "75-10", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "10 bar", thickness: "3.6", weight: 7.320 },
       { id: "75-16", diameter: "75 مم", sortOrder: 75, inch: "2.5 بوصة", pressure: "16 bar", thickness: "5.6", weight: 10.920 },
